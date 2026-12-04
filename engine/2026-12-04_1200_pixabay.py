@@ -1,5 +1,5 @@
 import os; os.environ["NEURAVON_THEME"] = "graphite_chrome"
-# Footage: Pixabay 204326 + 387303 + 369549 via footage.py (pad A)
+# Footage: Pixabay 189046 (digital globe) + 215500 (holographic laptop) + 204527 (phone) via footage.py (pad A)
 from overlay import compose
 CUES = [
     (0.3, 4.0, [("Çdo ditë,", 110, "Black", "fg"), ("klientët kërkojnë online.", 56, "Medium", "accent")]),

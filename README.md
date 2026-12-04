@@ -38,3 +38,5 @@ bright daylight → ivory_editorial, green tones → emerald_luxe). Pure animate
 Free footage workflow: search Pixabay API → python3 engine/footage.py footage/pixabay_<date>_<HHMM>.mp4 "<url>@start-end" ... --pad A|B|C
 (builds 9:16 footage with crossfades + an original music pad) → overlay script → render. Example: engine/2026-12-04_1200_pixabay.py.
 Check thumbnails first: skip cartoons/illustrations, visible logos, readable signs and close-up faces.
+
+FOOTAGE MIX RULE (user's request): every reel combines TECHNOLOGY shots (AI, holograms, code, data/server rooms, digital globe, circuits, robot hands, futuristic UI) with REAL-LIFE shots (people's hands, phones, cafés, shops, offices, city). Typical order: real-life problem → technology solution → real-life result. Never all-tech, never all-real-life.
