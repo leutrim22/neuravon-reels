@@ -1,5 +1,6 @@
+import os; os.environ["NEURAVON_THEME"] = "noir_gold"
 import sys
-from lib import *
+from common import *
 
 TOTAL = 16.0
 PROJ = [
@@ -21,7 +22,7 @@ def card(img, t, i, name, desc, tag):
     a = pin * (1 - pout)
     def draw(d):
         x0, y0, x1, y1 = 110 + dx, 620, W - 110 + dx, 1300
-        d.rounded_rectangle((x0, y0, x1, y1), 48, fill=(13, 20, 17), outline=EM_D, width=3)
+        d.rounded_rectangle((x0, y0, x1, y1), 48, fill=CARD, outline=EM_D, width=3)
         d.text((x0 + 70, y0 + 70), f"0{i+1} / 05", font=F(34, "Medium", False), fill=GREY)
         tw = d.textlength(tag, font=F(30, "SemiBold", False))
         d.rounded_rectangle((x1 - 70 - tw - 40, y0 + 62, x1 - 70, y0 + 118), 28, outline=EM, width=3)
@@ -43,21 +44,8 @@ def frame(t):
     anim_line(img, t, t3, 640, "Agjentë AI", F(96, "Black"), WHITE, end=13.3)
     anim_line(img, t, t3 + 0.3, 780, "Website 3D", F(96, "Black"), WHITE, end=13.3)
     anim_line(img, t, t3 + 0.6, 920, "Automatizim", F(96, "Black"), EM, end=13.3)
-    anim_line(img, t, 13.4, 700, "NEURAVON", F(140, "Black"), WHITE)
-    anim_line(img, t, 13.8, 880, "Intelligence, engineered.", F(56, "Medium"), EM)
-    def cta(d):
-        s = "Na shkruaj në DM"
-        f = F(54, "Bold")
-        w = d.textlength(s, font=f)
-        d.rounded_rectangle(((W - w) / 2 - 50, 1120, (W + w) / 2 + 50, 1230), 55, fill=EM)
-        d.text(((W - w) / 2, 1144), s, font=f, fill=BG)
-    overlay_rgba(img, cta, ein(t, 14.3, 0.5))
+    cta_end(img, t, 13.4, "Na shkruaj në DM")
     chrome(img, t, TOTAL)
     return img
 
-if __name__ == "__main__":
-    if len(sys.argv) > 1:
-        for ts in sys.argv[1:]:
-            frame(float(ts)).save(f"./out/prev_v2_{ts}.jpg", quality=85)
-    else:
-        render(frame, TOTAL, "./out/neuravon_reel_02_projektet.mp4")
+main(frame, TOTAL, "neuravon_reel_02_projektet")

@@ -1,3 +1,4 @@
+import os; os.environ["NEURAVON_THEME"] = "ivory_editorial"
 from common import *
 TOTAL = 16.0
 BAD = ["Klientët shkojnë te konkurrenca", "S'ka rezervime online", "Biznesi duket i vjetër"]
@@ -6,19 +7,19 @@ GOOD = ["Dukesh profesional", "Rezervime 24/7", "Website 3D që mbahet mend"]
 def icon(d, x, y, ok):
     if ok:
         d.ellipse((x, y, x + 52, y + 52), fill=EM)
-        d.line((x + 13, y + 27, x + 23, y + 37, x + 40, y + 16), fill=BG, width=7)
+        d.line((x + 13, y + 27, x + 23, y + 37, x + 40, y + 16), fill=ON_ACCENT, width=7)
     else:
-        d.ellipse((x, y, x + 52, y + 52), fill=(60, 30, 30))
-        d.line((x + 16, y + 16, x + 36, y + 36), fill=(230, 90, 90), width=7)
-        d.line((x + 36, y + 16, x + 16, y + 36), fill=(230, 90, 90), width=7)
+        d.ellipse((x, y, x + 52, y + 52), fill=RED_BG)
+        d.line((x + 16, y + 16, x + 36, y + 36), fill=RED, width=7)
+        d.line((x + 36, y + 16, x + 16, y + 36), fill=RED, width=7)
 
 def block(img, t, st, en, title, items, ok):
     a = ein(t, st, 0.45) * eout(t, en, 0.4)
     if a <= 0: return
     def draw(d):
         x0, y0, x1, y1 = 100, 560, W - 100, 1360
-        card_box(d, x0, y0, x1, y1, outline=EM if ok else (90, 45, 45))
-        d.text((x0 + 60, y0 + 60), title, font=F(64, "Black"), fill=EM if ok else (230, 110, 110))
+        card_box(d, x0, y0, x1, y1, outline=EM if ok else RED)
+        d.text((x0 + 60, y0 + 60), title, font=F(64, "Black"), fill=EM if ok else RED)
         for i, s in enumerate(items):
             p = ein(t, st + 0.4 + i * 0.45, 0.35)
             if p <= 0: continue

@@ -2,10 +2,22 @@
 Daily Instagram Reels for @neuravonlabs (NEURAVON). Videos live in `videos/`, Buffer pulls them from
 `https://raw.githubusercontent.com/leutrim22/neuravon-reels/<commit-sha>/videos/<file>.mp4`.
 
-## Engine
-`engine/lib.py` = shared look (black + emerald #10D68C, Inter Display, grid + particles, NEURAVON wordmark, @neuravonlabs, progress bar),
-1080x1920, 30 fps, 14–18 s, silent AAC track. `engine/v1_agent.py` and `engine/v2_portfolio.py` are examples of a reel script:
-`python3 script.py 2.5 9 15` saves preview frames, `python3 script.py` renders the MP4.
+## Engine (premium themes)
+`engine/lib.py` + `engine/common.py`. 1080x1920, 30 fps, 14–18 s. Each reel script sets its theme on line 1:
+`import os; os.environ["NEURAVON_THEME"] = "noir_gold"` then `from common import *`.
+
+Themes (rotate — never the same theme two posts in a row, check POSTED.md):
+- `noir_gold` – black, champagne gold, serif headlines, hairline frame (luxury)
+- `ivory_editorial` – ivory paper, black serif, deep green accent (magazine)
+- `midnight_aurora` – deep navy with soft violet/teal aurora (tech, AI)
+- `graphite_chrome` – graphite, silver, electric blue, light sweep (product/SaaS)
+- `emerald_luxe` – deep emerald, mint accent, serif (brand classic)
+
+Use only theme tokens for colors: BG, WHITE (text), GREY (muted), EM (accent), EM_D (hairline), CARD/CARD2/CARD3,
+ON_ACCENT (text on accent), RED/RED_BG. Helpers: anim_line, label_c (spaced caps label), rule_c (thin line),
+card_box, cta_end(img, t, start, "button text"), main(frame, TOTAL, "neuravon_<date>_<HHMM>").
+Premium rules: lots of empty space, one idea per scene, max ~7 words per headline, slow expo easing, no emoji in video.
+`python3 script.py 2 6 10 15` saves preview frames to engine/out/, `python3 script.py` renders to videos/.
 
 ## Brand rules
 - NEURAVON = AI engineering & digital products studio. Tagline: "Intelligence, engineered."

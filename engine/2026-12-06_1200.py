@@ -1,6 +1,6 @@
+import os; os.environ["NEURAVON_THEME"] = "emerald_luxe"
 from common import *
 TOTAL = 16.0
-RED = (235, 85, 85)
 SITES = ["biznesiyt.al", "dyqani-online.com", "restoranti.mk", "klinika-dentare.al"]
 
 def frame(t):
@@ -18,8 +18,8 @@ def frame(t):
             down = (i == 0 and t > 5.6)
             blink = 0.6 + 0.4 * abs(math.sin(t * 6)) if down else 1
             c = RED if down else EM
-            d.rounded_rectangle((x0 + 45, y, x1 - 45, y + 105), 30, fill=(19, 29, 24) if not down else (45, 22, 22))
-            d.ellipse((x0 + 80, y + 38, x0 + 110, y + 68), fill=mix(c, blink, (19, 29, 24)))
+            d.rounded_rectangle((x0 + 45, y, x1 - 45, y + 105), 30, fill=CARD2 if not down else RED_BG)
+            d.ellipse((x0 + 80, y + 38, x0 + 110, y + 68), fill=mix(c, blink, CARD2))
             d.text((x0 + 135, y + 28), s, font=F(42, "SemiBold", False), fill=WHITE)
             lab = "Offline" if down else "Online"
             lw = d.textlength(lab, font=F(38, "Bold", False))

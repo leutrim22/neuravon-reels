@@ -1,3 +1,4 @@
+import os; os.environ["NEURAVON_THEME"] = "midnight_aurora"
 from common import *
 TOTAL = 16.0
 STEPS = [("01", "Ideja", "Na tregon çfarë të duhet."), ("02", "Dizajni", "Modern, unik, për markën tënde."),
@@ -12,15 +13,15 @@ def frame(t):
         lx, ty, gap = 180, 440, 270
         d.text((110, 300), "Si punojmë", font=F(58, "Black"), fill=WHITE)
         prog = clamp((t - 3.5) / 7.0)
-        d.line((lx, ty, lx, ty + gap * 3), fill=(30, 48, 40), width=8)
+        d.line((lx, ty, lx, ty + gap * 3), fill=CARD3, width=8)
         d.line((lx, ty, lx, ty + gap * 3 * prog), fill=EM, width=8)
         for i, (n, title, desc) in enumerate(STEPS):
             st = 3.6 + i * 1.75
             p = ein(t, st, 0.45)
             y = ty + i * gap
             on = p > 0
-            d.ellipse((lx - 34, y - 34, lx + 34, y + 34), fill=EM if on else (30, 48, 40))
-            d.text((lx - 20, y - 22), n, font=F(34, "Black"), fill=BG if on else GREY)
+            d.ellipse((lx - 34, y - 34, lx + 34, y + 34), fill=EM if on else CARD3)
+            d.text((lx - 20, y - 22), n, font=F(34, "Black"), fill=ON_ACCENT if on else GREY)
             if on:
                 xo = int((1 - p) * 60)
                 al = int(255 * p)

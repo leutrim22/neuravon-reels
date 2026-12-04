@@ -1,3 +1,4 @@
+import os; os.environ["NEURAVON_THEME"] = "graphite_chrome"
 from common import *
 TOTAL = 16.0
 QS = ["Sa kushton?", "Ku ndodheni?", "A jeni hapur sot?", "A keni termin nesër?", "Sa kushton?", "A bëni dërgesa?", "Deri në sa jeni hapur?", "Sa kushton?"]
@@ -18,14 +19,14 @@ def frame(t):
             w = d.textlength(q, font=f) + 70
             x = min(x, W - 80 - w)
             done = sweep > (i + 1) / (len(QS) + 1)
-            fill = EM if done else (28, 40, 34)
-            tc = BG if done else WHITE
+            fill = EM if done else CARD2
+            tc = ON_ACCENT if done else WHITE
             yy = y + int((1 - p) * 30)
             d.rounded_rectangle((x, yy, x + w + (50 if done else 0), yy + 88), 44, fill=fill)
             d.text((x + 35, yy + 18), q, font=f, fill=tc)
             if done:
                 cx = x + w + 5
-                d.line((cx, yy + 46, cx + 10, yy + 58, cx + 28, yy + 32), fill=BG, width=6)
+                d.line((cx, yy + 46, cx + 10, yy + 58, cx + 28, yy + 32), fill=ON_ACCENT, width=6)
     overlay_rgba(img, draw, a)
     anim_line(img, t, 7.6, 1440, "AI u përgjigjet të gjithave.", F(62, "Black"), WHITE, end=10.0)
     anim_line(img, t, 8.1, 1530, "Menjëherë. 24/7.", F(54, "Bold"), EM, end=10.0)

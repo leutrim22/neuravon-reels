@@ -1,101 +1,172 @@
+"""NEURAVON reel engine – premium themes.
+
+Pick a theme BEFORE importing:  import os; os.environ["NEURAVON_THEME"] = "noir_gold"
+Themes: noir_gold, ivory_editorial, midnight_aurora, graphite_chrome, emerald_luxe
+Tokens every script should use: BG, WHITE (main text), GREY (muted text), EM (accent),
+EM_D (hairline/border), CARD, CARD2, CARD3 (surfaces, light→stronger), ON_ACCENT (text on accent).
+"""
 import math, random, subprocess, os
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 W, H, FPS = 1080, 1920, 30
-BG = (5, 8, 7)
-EM = (16, 214, 140)       # emerald accent
-EM_D = (8, 90, 60)
-WHITE = (242, 245, 243)
-GREY = (140, 150, 146)
 FD = "/usr/share/fonts/opentype/inter/"
+LORA = "/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf"
+
+THEMES = {
+    "noir_gold": dict(bg=(9, 9, 10), fg=(242, 236, 226), muted=(150, 142, 130), accent=(201, 169, 110),
+                      border=(70, 60, 45), card=(20, 19, 18), card2=(30, 28, 25), card3=(44, 40, 34),
+                      on_accent=(14, 12, 10), serif=True, frame=True, look="spot",
+                      glow=[(0.5, 0.30, 760, (58, 46, 28))]),
+    "ivory_editorial": dict(bg=(241, 236, 227), fg=(18, 18, 17), muted=(110, 104, 96), accent=(26, 77, 60),
+                            border=(196, 188, 175), card=(250, 247, 241), card2=(232, 226, 215), card3=(222, 214, 200),
+                            on_accent=(245, 241, 233), serif=True, frame=True, look="paper", glow=[]),
+    "midnight_aurora": dict(bg=(6, 7, 18), fg=(240, 242, 255), muted=(150, 156, 190), accent=(140, 170, 255),
+                            border=(60, 66, 110), card=(18, 20, 40), card2=(28, 31, 60), card3=(40, 44, 82),
+                            on_accent=(8, 10, 26), serif=False, frame=False, look="aurora",
+                            glow=[(0.15, 0.22, 620, (44, 30, 104)), (0.9, 0.45, 560, (10, 58, 96)),
+                                  (0.35, 0.88, 620, (64, 18, 70))]),
+    "graphite_chrome": dict(bg=(12, 13, 16), fg=(228, 231, 236), muted=(130, 136, 148), accent=(76, 132, 255),
+                            border=(58, 62, 72), card=(22, 24, 29), card2=(32, 35, 42), card3=(46, 50, 60),
+                            on_accent=(245, 248, 255), serif=False, frame=False, look="sweep",
+                            glow=[(0.8, 0.15, 700, (34, 40, 58))]),
+    "emerald_luxe": dict(bg=(3, 12, 9), fg=(236, 244, 240), muted=(128, 150, 140), accent=(62, 224, 160),
+                         border=(30, 70, 55), card=(10, 24, 19), card2=(16, 34, 27), card3=(24, 48, 38),
+                         on_accent=(3, 14, 10), serif=True, frame=False, look="spot",
+                         glow=[(0.5, 0.38, 720, (10, 70, 50))]),
+}
+THEME = os.environ.get("NEURAVON_THEME", "emerald_luxe")
+TH = THEMES[THEME]
+BG, WHITE, GREY, EM, EM_D = TH["bg"], TH["fg"], TH["muted"], TH["accent"], TH["border"]
+CARD, CARD2, CARD3, ON_ACCENT = TH["card"], TH["card2"], TH["card3"], TH["on_accent"]
+LIGHT = sum(BG) > 400
+RED = (196, 60, 52) if LIGHT else (238, 96, 88)
+RED_BG = (240, 214, 208) if LIGHT else (52, 22, 22)
 
 _fc = {}
 def F(size, w="Bold", disp=True):
+    """Black/ExtraBold display weights become the serif in serif themes."""
     k = (size, w, disp)
-    if k not in _fc:
-        _fc[k] = ImageFont.truetype(FD + ("InterDisplay-" if disp else "Inter-") + w + ".otf", size)
-    return _fc[k]
+    if k in _fc: return _fc[k]
+    if TH["serif"] and disp and w in ("Black", "ExtraBold"):
+        f = ImageFont.truetype(LORA, size)
+        f.set_variation_by_axes([600 if w == "ExtraBold" else 700])
+    else:
+        f = ImageFont.truetype(FD + ("InterDisplay-" if disp else "Inter-") + w + ".otf", size)
+    _fc[k] = f
+    return f
 
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def ease(x):
-    x = clamp(x); return 1 - (1 - x) ** 3
-def ein(t, start, dur=0.5): return ease((t - start) / dur)
-def eout(t, end, dur=0.35): return 1 - ease((t - (end - dur)) / dur)
+    x = clamp(x); return 1 - (1 - x) ** 4
+def ein(t, start, dur=0.6): return ease((t - start) / dur)
+def eout(t, end, dur=0.4): return 1 - ease((t - (end - dur)) / dur)
+def mix(c, a, base=None):
+    base = BG if base is None else base
+    return tuple(int(base[i] + (c[i] - base[i]) * clamp(a)) for i in range(3))
 
-random.seed(7)
-PARTS = [(random.random() * W, random.random() * H, random.uniform(0.3, 1.2), random.uniform(1, 3)) for _ in range(70)]
-
-_glow = None
-def background(t):
-    global _glow
-    if _glow is None:
-        g = Image.new("RGB", (W, H), BG)
-        d = ImageDraw.Draw(g)
-        d.ellipse((W * 0.5 - 700, H * 0.42 - 700, W * 0.5 + 700, H * 0.42 + 700), fill=(10, 60, 42))
-        _glow = g.filter(ImageFilter.GaussianBlur(260))
-    img = _glow.copy()
+# ---------- background: built once, then slow drift + grain ----------
+PAD = 160
+_bgs = None
+def _build_bg():
+    BW, BH = W + PAD * 2, H + PAD * 2
+    img = Image.new("RGB", (BW, BH), BG)
     d = ImageDraw.Draw(img)
-    # moving grid
-    off = (t * 40) % 120
-    for y in range(-120, H + 120, 120):
-        yy = int(y + off)
-        d.line((0, yy, W, yy), fill=(14, 28, 22), width=1)
-    for x in range(0, W + 1, 120):
-        d.line((x, 0, x, H), fill=(14, 28, 22), width=1)
-    # particles
-    for (x, y, sp, r) in PARTS:
-        yy = (y - t * 60 * sp) % H
-        a = 0.4 + 0.6 * (0.5 + 0.5 * math.sin(t * 2 + x))
-        c = tuple(int(BG[i] + (EM[i] - BG[i]) * a * 0.55) for i in range(3))
-        d.ellipse((x - r, yy - r, x + r, yy + r), fill=c)
-    return img
+    for (fx, fy, r, c) in TH["glow"]:
+        cx, cy = fx * BW, fy * BH
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=c)
+    img = img.filter(ImageFilter.GaussianBlur(240 if TH["look"] != "aurora" else 200))
+    if TH["look"] == "sweep":
+        lay = Image.new("L", (BW, BH), 0)
+        ImageDraw.Draw(lay).polygon([(BW * 0.55, 0), (BW * 0.75, 0), (BW * 0.25, BH), (BW * 0.05, BH)], fill=26)
+        lay = lay.filter(ImageFilter.GaussianBlur(120))
+        img = Image.composite(Image.new("RGB", (BW, BH), (210, 220, 240)), img, lay)
+    # vignette
+    vig = Image.new("L", (BW, BH), 0)
+    ImageDraw.Draw(vig).ellipse((-BW * 0.25, -BH * 0.1, BW * 1.25, BH * 1.1), fill=255)
+    vig = vig.filter(ImageFilter.GaussianBlur(260))
+    dark = Image.new("RGB", (BW, BH), tuple(int(c * (0.9 if LIGHT else 0.35)) for c in BG))
+    img = Image.composite(img, dark, vig)
+    out = []
+    rnd = random.Random(3)
+    for k in range(3):
+        n = Image.effect_noise((BW, BH), 40).point(lambda v: v)
+        g = Image.merge("RGB", (n, n, n))
+        out.append(Image.blend(img, ImageChops.overlay(img, g), 0.10 if LIGHT else 0.16))
+    return out
+
+def background(t):
+    global _bgs
+    if _bgs is None: _bgs = _build_bg()
+    base = _bgs[int(t * FPS / 2) % 3]
+    ox = PAD + int(math.sin(t * 0.25) * PAD * 0.6)
+    oy = PAD + int(math.cos(t * 0.2) * PAD * 0.6)
+    return base.crop((ox, oy, ox + W, oy + H))
+
+def tracked(d, xy, s, font, fill, spacing):
+    x, y = xy
+    for ch in s:
+        d.text((x, y), ch, font=font, fill=fill)
+        x += d.textlength(ch, font=font) + spacing
+
+def tracked_w(s, font, spacing):
+    d = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    return sum(d.textlength(ch, font=font) for ch in s) + spacing * (len(s) - 1)
 
 def chrome(img, t, total):
     d = ImageDraw.Draw(img)
-    d.text((70, 90), "NEURAVON", font=F(38, "Black"), fill=WHITE)
-    d.ellipse((290, 104, 302, 116), fill=EM)
-    hw = d.textlength("@neuravonlabs", font=F(30, "Medium", False))
-    d.text((W - 70 - hw, 96), "@neuravonlabs", font=F(30, "Medium", False), fill=GREY)
-    # progress bar
-    d.rectangle((70, H - 90, W - 70, H - 86), fill=(25, 40, 33))
-    d.rectangle((70, H - 90, 70 + (W - 140) * clamp(t / total), H - 86), fill=EM)
+    f = F(26, "SemiBold", False)
+    tracked(d, (72, 98), "NEURAVON", f, WHITE, 9)
+    hw = d.textlength("@neuravonlabs", font=F(26, "Medium", False))
+    d.text((W - 72 - hw, 98), "@neuravonlabs", font=F(26, "Medium", False), fill=GREY)
+    if TH["frame"]:
+        d.rectangle((40, 40, W - 40, H - 40), outline=EM_D, width=2)
+    d.line((72, H - 100, W - 72, H - 100), fill=mix(EM_D, 0.6), width=2)
+    d.line((72, H - 100, 72 + (W - 144) * clamp(t / total), H - 100), fill=EM, width=2)
 
-def mix(c, a, base=BG):
-    return tuple(int(base[i] + (c[i] - base[i]) * clamp(a)) for i in range(3))
+def overlay_rgba(img, fn, alpha):
+    if alpha <= 0: return
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    fn(ImageDraw.Draw(layer))
+    if alpha < 1:
+        layer.putalpha(layer.getchannel("A").point(lambda v: int(v * alpha)))
+    img.paste(layer, (0, 0), layer)
 
 def text_c(img, y, s, font, color, alpha=1.0, dy=0):
-    """centered text with fade/slide; draws on a layer for true alpha"""
     if alpha <= 0: return
     d = ImageDraw.Draw(img)
     w = d.textlength(s, font=font)
-    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(layer).text(((W - w) / 2, y + dy), s, font=font, fill=color + (int(255 * clamp(alpha)),))
-    img.paste(layer, (0, 0), layer)
+    overlay_rgba(img, lambda dd: dd.text(((W - w) / 2, y + dy), s, font=font, fill=color), alpha)
 
-def anim_line(img, t, start, y, s, font, color=WHITE, end=None):
-    a = ein(t, start, 0.45)
+def anim_line(img, t, start, y, s, font, color=None, end=None):
+    color = WHITE if color is None else color
+    a = ein(t, start, 0.7)
     if end is not None: a *= eout(t, end)
-    text_c(img, y, s, font, color, a, dy=int((1 - ein(t, start, 0.45)) * 40))
+    text_c(img, y, s, font, color, a, dy=int((1 - ein(t, start, 0.9)) * 55))
+
+def label_c(img, t, start, y, s, color=None, end=None, size=28):
+    """small letter-spaced uppercase label, centered"""
+    color = EM if color is None else color
+    a = ein(t, start, 0.7) * (eout(t, end) if end else 1)
+    if a <= 0: return
+    f = F(size, "SemiBold", False); s = s.upper()
+    w = tracked_w(s, f, 8)
+    overlay_rgba(img, lambda d: tracked(d, ((W - w) / 2, y), s, f, color, 8), a)
+
+def rule_c(img, t, start, y, width=120, end=None):
+    a = ein(t, start, 0.8) * (eout(t, end) if end else 1)
+    if a <= 0: return
+    w = width * a
+    ImageDraw.Draw(img).line(((W - w) / 2, y, (W + w) / 2, y), fill=EM, width=2)
 
 def wrap(s, font, maxw):
     d = ImageDraw.Draw(Image.new("RGB", (1, 1)))
-    words, lines, cur = s.split(), [], ""
-    for w_ in words:
+    lines, cur = [], ""
+    for w_ in s.split():
         tst = (cur + " " + w_).strip()
         if d.textlength(tst, font=font) <= maxw: cur = tst
         else: lines.append(cur); cur = w_
     if cur: lines.append(cur)
     return lines
-
-def overlay_rgba(img, fn, alpha):
-    """fn(draw) draws onto RGBA layer; composited with alpha"""
-    if alpha <= 0: return
-    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    fn(ImageDraw.Draw(layer))
-    if alpha < 1:
-        a = layer.getchannel("A").point(lambda v: int(v * alpha))
-        layer.putalpha(a)
-    img.paste(layer, (0, 0), layer)
 
 def render(frame_fn, total, out):
     tmp = out + ".tmp.mp4"
@@ -105,8 +176,7 @@ def render(frame_fn, total, out):
                           "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                           "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", tmp],
                          stdin=subprocess.PIPE)
-    n = int(total * FPS)
-    for i in range(n):
+    for i in range(int(total * FPS)):
         p.stdin.write(frame_fn(i / FPS).tobytes())
     p.stdin.close()
     if p.wait() == 0: os.replace(tmp, out)
