@@ -34,3 +34,7 @@ Every reel = real cinematic footage (Canva AI video when the Canva AI limit allo
 4 short Albanian cues in the top third (hook / build / payoff / closing line), then the 3 s end card.
 Pick the theme so its accent matches the footage's colours (warm footage → noir_gold, cool/blue → midnight_aurora or graphite_chrome,
 bright daylight → ivory_editorial, green tones → emerald_luxe). Pure animated-text reels are no longer used.
+
+Free footage workflow: search Pixabay API → python3 engine/footage.py footage/pixabay_<date>_<HHMM>.mp4 "<url>@start-end" ... --pad A|B|C
+(builds 9:16 footage with crossfades + an original music pad) → overlay script → render. Example: engine/2026-12-04_1200_pixabay.py.
+Check thumbnails first: skip cartoons/illustrations, visible logos, readable signs and close-up faces.

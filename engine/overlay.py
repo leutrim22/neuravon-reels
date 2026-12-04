@@ -10,12 +10,14 @@ color_token: "fg" | "accent" | "muted".  Adds a 3 s end card. Keeps the footage'
 import os, sys, subprocess
 from PIL import Image, ImageDraw, ImageFilter
 from common import *
+import lib
+lib.SHADOW = True
 
 def _scrim():
     s = Image.new("L", (W, H), 0)
     d = ImageDraw.Draw(s)
     for y in range(0, 1000):
-        d.line((0, y, W, y), fill=int(200 * (1 - y / 1000) ** 1.6))
+        d.line((0, y, W, y), fill=int(225 * (1 - y / 1000) ** 1.4))
     for y in range(H - 500, H):
         d.line((0, y, W, y), fill=int(150 * ((y - (H - 500)) / 500) ** 2))
     return s
@@ -32,8 +34,8 @@ def _frames(src):
         yield Image.frombytes("RGB", (W, H), b)
 
 def _dur(src):
-    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-                                          "-of", "csv=p=0", src]).decode().strip())
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                                          "-show_entries", "stream=duration", "-of", "csv=p=0", src]).decode().strip())
 
 COL = {"fg": WHITE, "accent": EM, "muted": GREY}
 def _cue(img, t, cue):

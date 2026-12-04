@@ -25,7 +25,7 @@ THEMES = {
                             on_accent=(8, 10, 26), serif=False, frame=False, look="aurora",
                             glow=[(0.15, 0.22, 620, (44, 30, 104)), (0.9, 0.45, 560, (10, 58, 96)),
                                   (0.35, 0.88, 620, (64, 18, 70))]),
-    "graphite_chrome": dict(bg=(12, 13, 16), fg=(228, 231, 236), muted=(130, 136, 148), accent=(76, 132, 255),
+    "graphite_chrome": dict(bg=(12, 13, 16), fg=(228, 231, 236), muted=(130, 136, 148), accent=(128, 170, 255),
                             border=(58, 62, 72), card=(22, 24, 29), card2=(32, 35, 42), card3=(46, 50, 60),
                             on_accent=(245, 248, 255), serif=False, frame=False, look="sweep",
                             glow=[(0.8, 0.15, 700, (34, 40, 58))]),
@@ -131,10 +131,18 @@ def overlay_rgba(img, fn, alpha):
         layer.putalpha(layer.getchannel("A").point(lambda v: int(v * alpha)))
     img.paste(layer, (0, 0), layer)
 
+SHADOW = False   # overlay.py turns this on: soft dark shadow behind text over real footage
 def text_c(img, y, s, font, color, alpha=1.0, dy=0):
     if alpha <= 0: return
     d = ImageDraw.Draw(img)
     w = d.textlength(s, font=font)
+    if SHADOW:
+        x0 = int((W - w) / 2); yy = int(y + dy)
+        pad = 40; bw, bh = int(w) + pad * 2, int(font.size * 1.6) + pad * 2
+        sh = Image.new("L", (bw, bh), 0)
+        ImageDraw.Draw(sh).text((pad, pad + 4), s, font=font, fill=int(200 * clamp(alpha)))
+        sh = sh.filter(ImageFilter.GaussianBlur(12))
+        img.paste((0, 0, 0), (x0 - pad, yy - pad, x0 - pad + bw, yy - pad + bh), sh)
     overlay_rgba(img, lambda dd: dd.text(((W - w) / 2, y + dy), s, font=font, fill=color), alpha)
 
 def anim_line(img, t, start, y, s, font, color=None, end=None):
