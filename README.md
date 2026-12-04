@@ -26,6 +26,11 @@ Premium rules: lots of empty space, one idea per scene, max ~7 words per headlin
 - All on-screen text and captions in Albanian. Caption: hook, 2–4 value lines, CTA to DM, ~10 hashtags.
 - No real people's faces, no fake reviews/numbers/clients, no prices unless given.
 
-## Real footage (optional)
+## Real footage (REQUIRED for every reel – the user's chosen style)
 `engine/overlay.py` puts the NEURAVON typography + end card on top of real footage (Canva AI video, free stock footage)
 and keeps the footage's music. See engine/2026-12-04_1200.py. Footage files live in `footage/`.
+Every reel = real cinematic footage (Canva AI video when the Canva AI limit allows, otherwise free Pexels stock video,
+9:16 portrait, no people's faces in close-up, no logos/text in the shot) + NEURAVON overlay via overlay.compose:
+4 short Albanian cues in the top third (hook / build / payoff / closing line), then the 3 s end card.
+Pick the theme so its accent matches the footage's colours (warm footage → noir_gold, cool/blue → midnight_aurora or graphite_chrome,
+bright daylight → ivory_editorial, green tones → emerald_luxe). Pure animated-text reels are no longer used.
