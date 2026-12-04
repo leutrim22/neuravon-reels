@@ -47,3 +47,8 @@ holograms, servers) mixed with real-life shots; bold modern sans headlines (Inte
 second line; lots of dark space; the NEURAVON end card. Use ONLY the themes `midnight_aurora` or `graphite_chrome`
 (alternate them). Do not use noir_gold / ivory_editorial / emerald_luxe anymore. Prefer night / dark / blue-toned clips;
 avoid bright daylight footage unless it is the short real-life middle shot.
+
+## Pre-made reels (made in advance)
+Reels can be made days ahead. Each has its video in videos/, its caption in captions/<date>_<HHMM>.txt and a line in POSTED.md.
+Buffer's free plan holds only 10 scheduled posts, so some pre-made reels are not in Buffer yet: the daily task then only
+schedules the existing video + caption (no new video) when its day comes.
