@@ -40,3 +40,10 @@ Free footage workflow: search Pixabay API → python3 engine/footage.py footage/
 Check thumbnails first: skip cartoons/illustrations, visible logos, readable signs and close-up faces.
 
 FOOTAGE MIX RULE (user's request): every reel combines TECHNOLOGY shots (AI, holograms, code, data/server rooms, digital globe, circuits, robot hands, futuristic UI) with REAL-LIFE shots (people's hands, phones, cafés, shops, offices, city). Typical order: real-life problem → technology solution → real-life result. Never all-tech, never all-real-life.
+
+## THE NEURAVON LOOK = videos/neuravon_reel_02_projektet.mp4 (user's chosen reference, 4 Dec 2026)
+Every reel must look like reel_02: dark, night-time, cinematic footage with blue/violet/cyan light (screens, city lights,
+holograms, servers) mixed with real-life shots; bold modern sans headlines (Inter Display) in white with a light-blue
+second line; lots of dark space; the NEURAVON end card. Use ONLY the themes `midnight_aurora` or `graphite_chrome`
+(alternate them). Do not use noir_gold / ivory_editorial / emerald_luxe anymore. Prefer night / dark / blue-toned clips;
+avoid bright daylight footage unless it is the short real-life middle shot.

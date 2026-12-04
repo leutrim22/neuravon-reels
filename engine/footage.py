@@ -65,3 +65,25 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def splice(base, tech_url, tech_start, at, length, out):
+    """Insert a technology clip into real footage (e.g. a Canva video) from `at` for `length` s,
+    with 0.5 s crossfades, keeping the base footage's own audio (music) untouched.
+    python3 -c "import footage; footage.splice('../footage/x.mp4', URL, 1.0, 7.5, 3.8, '../footage/y.mp4')" """
+    tmp = tempfile.mkdtemp()
+    src = os.path.join(tmp, "t.mp4"); run(["curl", "-sSL", "-o", src, tech_url])
+    vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1"
+    a = os.path.join(tmp, "a.mp4"); b = os.path.join(tmp, "b.mp4"); c = os.path.join(tmp, "c.mp4")
+    enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-an"]
+    run(["ffmpeg", "-y", "-v", "error", "-i", base, "-t", f"{at + XF/2:.3f}", "-vf", vf] + enc + [a])
+    run(["ffmpeg", "-y", "-v", "error", "-ss", str(tech_start), "-t", f"{length + XF:.3f}", "-i", src,
+         "-vf", vf + ",eq=saturation=0.95"] + enc + [b])
+    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{at + length - XF/2:.3f}", "-i", base, "-vf", vf] + enc + [c])
+    da = at + XF / 2; db = length + XF
+    v = os.path.join(tmp, "v.mp4")
+    run(["ffmpeg", "-y", "-v", "error", "-i", a, "-i", b, "-i", c, "-filter_complex",
+         f"[0:v][1:v]xfade=transition=fade:duration={XF}:offset={da - XF:.3f}[x];"
+         f"[x][2:v]xfade=transition=fade:duration={XF}:offset={da + db - 2*XF:.3f}[v]", "-map", "[v]"] + enc + [v])
+    run(["ffmpeg", "-y", "-v", "error", "-i", v, "-i", base, "-map", "0:v", "-map", "1:a", "-c", "copy", "-shortest", out])
+    print(out)

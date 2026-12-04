@@ -1,4 +1,4 @@
-import os; os.environ["NEURAVON_THEME"] = "emerald_luxe"
+import os; os.environ["NEURAVON_THEME"] = "midnight_aurora"
 # Footage: Pixabay 141482 (real hands typing + espresso) + 380334 (server room) + 334173 (robot + human hand) via footage.py (pad B)
 from overlay import compose
 CUES = [
