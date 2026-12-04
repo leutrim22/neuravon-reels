@@ -1,73 +1,10 @@
-import os; os.environ["NEURAVON_THEME"] = "midnight_aurora"
-import sys
-from common import *
-
-TOTAL = 17.0
-
-MSGS = [  # (time, side, text)
-    (4.0, "user", "Përshëndetje! A keni termin të lirë nesër?"),
-    (5.6, "ai",   "Po! Kemi të lirë në 10:00 dhe 14:30. Cilin preferoni?"),
-    (7.4, "user", "10:00 ju lutem"),
-    (8.6, "ai",   "U rezervua. Ju kemi dërguar konfirmimin në WhatsApp."),
+import os; os.environ["NEURAVON_THEME"] = "noir_gold"
+# Footage: Canva AI video "NEURAVON AI agent 24-7 night cafe reel" (footage/canva_2026-12-04_1200.mp4)
+from overlay import compose
+CUES = [
+    (0.3, 3.0, [("Ora 02:47.", 120, "Black", "fg"), ("Biznesi yt është mbyllur.", 52, "Medium", "muted")]),
+    (3.2, 7.8, [("Një klient të shkruan.", 78, "Black", "fg"), ("Agjenti AI i përgjigjet.", 56, "Medium", "accent")]),
+    (8.2, 11.8, [("Termini u rezervua.", 80, "Black", "fg"), ("Pa ty. Pa pritje.", 56, "Medium", "accent")]),
+    (12.2, 15.0, [("Biznesi yt", 100, "Black", "fg"), ("nuk fle kurrë.", 100, "Black", "accent")]),
 ]
-
-def phone(img, t):
-    a = ein(t, 3.2, 0.6) * eout(t, 10.6, 0.5)
-    if a <= 0: return
-    slide = int((1 - ein(t, 3.2, 0.6)) * 120)
-    x0, y0, x1, y1 = 150, 330 + slide, W - 150, 1650 + slide
-    def draw(d):
-        d.rounded_rectangle((x0, y0, x1, y1), 70, fill=CARD, outline=EM_D, width=4)
-        d.rounded_rectangle((x0 + 20, y0 + 20, x1 - 20, y0 + 170), 52, fill=CARD2)
-        d.ellipse((x0 + 50, y0 + 55, x0 + 130, y0 + 135), fill=EM)
-        d.text((x0 + 72, y0 + 67), "AI", font=F(38, "Black"), fill=ON_ACCENT)
-        d.text((x0 + 155, y0 + 55), "NEURAVON Agent", font=F(38, "Bold"), fill=WHITE)
-        d.ellipse((x0 + 157, y0 + 115, x0 + 171, y0 + 129), fill=EM)
-        d.text((x0 + 182, y0 + 105), "online · 24/7", font=F(28, "Medium", False), fill=EM)
-        y = y0 + 220
-        bf = F(34, "Medium", False)
-        maxw = (x1 - x0) - 220
-        for (ts, side, s) in MSGS:
-            # typing dots before ai message
-            if side == "ai" and ts - 0.9 <= t < ts:
-                bx = x0 + 45
-                d.rounded_rectangle((bx, y, bx + 150, y + 80), 36, fill=CARD2)
-                for k in range(3):
-                    ph = (t * 3 + k * 0.33) % 1
-                    r = 9 + 4 * (1 - abs(ph * 2 - 1))
-                    cx = bx + 45 + k * 30
-                    d.ellipse((cx - r, y + 40 - r, cx + r, y + 40 + r), fill=GREY)
-            if t < ts: break
-            p = ein(t, ts, 0.35)
-            lines = wrap(s, bf, maxw)
-            lw = max(d.textlength(l, font=bf) for l in lines)
-            bh = 30 + 46 * len(lines)
-            bw = lw + 60
-            if side == "user":
-                bx = x1 - 45 - bw; fill = EM; tc = ON_ACCENT
-            else:
-                bx = x0 + 45; fill = CARD2; tc = WHITE
-            yy = y + int((1 - p) * 30)
-            d.rounded_rectangle((bx, yy, bx + bw, yy + bh), 34, fill=fill)
-            for i, l in enumerate(lines):
-                d.text((bx + 30, yy + 14 + i * 46), l, font=bf, fill=tc)
-            y += bh + 30
-    overlay_rgba(img, draw, a)
-
-def frame(t):
-    img = background(t)
-    # Scene 1 hook 0-3.2
-    anim_line(img, t, 0.2, 640, "Ora 02:47.", F(130, "Black"), EM, end=3.1)
-    anim_line(img, t, 0.9, 820, "Një klient të shkruan.", F(72, "Bold"), WHITE, end=3.1)
-    anim_line(img, t, 1.7, 940, "Kush i përgjigjet?", F(72, "Bold"), GREY, end=3.1)
-    # Scene 2 chat 3.2-10.6
-    phone(img, t)
-    # Scene 3 stat 10.8-13.8
-    anim_line(img, t, 10.9, 600, "24/7", F(300, "Black"), EM, end=13.8)
-    anim_line(img, t, 11.4, 960, "Agjent AI që nuk fle kurrë.", F(66, "Bold"), WHITE, end=13.8)
-    anim_line(img, t, 11.9, 1060, "Përgjigjet · Rezervon · Shet", F(48, "Medium", False), GREY, end=13.8)
-    cta_end(img, t, 14.0, "Shkruaj «AI» në DM")
-    chrome(img, t, TOTAL)
-    return img
-
-main(frame, TOTAL, "neuravon_reel_01_agjent_ai")
+compose("../footage/canva_2026-12-04_1200.mp4", CUES, "Shkruaj «AI» në DM", "neuravon_reel_01_agjent_ai")

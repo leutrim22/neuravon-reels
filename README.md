@@ -25,3 +25,7 @@ Premium rules: lots of empty space, one idea per scene, max ~7 words per headlin
 - Projects: MailOK (website monitoring SaaS), FlyEsim (eSIM), LBauto24 (car marketplace), Orihost (hosting), GrowthX (agency site).
 - All on-screen text and captions in Albanian. Caption: hook, 2–4 value lines, CTA to DM, ~10 hashtags.
 - No real people's faces, no fake reviews/numbers/clients, no prices unless given.
+
+## Real footage (optional)
+`engine/overlay.py` puts the NEURAVON typography + end card on top of real footage (Canva AI video, free stock footage)
+and keeps the footage's music. See engine/2026-12-04_1200.py. Footage files live in `footage/`.
