@@ -1,0 +1,7 @@
+{"template":"chat","palette":"arctic","hook":["23:47","Një klient shkruan…"],
+ "body":{"title":"AI Agent","footer":"Ti po flije. AI punonte.","items":[
+  {"b":"me","t":"Përshëndetje! A keni termin nesër?"},
+  {"b":"ai","t":"Po! Kemi të lirë 10:30 ose 14:00. Cilin preferoni?"},
+  {"b":"me","t":"10:30 👍"},
+  {"b":"ai","t":"U rezervua ✓ Ju presim nesër në 10:30!"}]},
+ "cta":"Shkruaj “AGENT” në DM"}

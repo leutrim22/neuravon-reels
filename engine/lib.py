@@ -33,6 +33,22 @@ THEMES = {
                          border=(30, 70, 55), card=(10, 24, 19), card2=(16, 34, 27), card3=(24, 48, 38),
                          on_accent=(3, 14, 10), serif=True, frame=False, look="spot",
                          glow=[(0.5, 0.38, 720, (10, 70, 50))]),
+    "ember_orange": dict(bg=(12, 8, 6), fg=(250, 244, 238), muted=(170, 150, 135), accent=(255, 138, 61),
+                         border=(80, 48, 30), card=(24, 16, 12), card2=(36, 24, 17), card3=(52, 34, 24),
+                         on_accent=(20, 10, 4), serif=False, frame=False, look="spot",
+                         glow=[(0.5, 0.32, 700, (90, 40, 12))]),
+    "crimson_noir": dict(bg=(10, 6, 8), fg=(250, 242, 244), muted=(170, 140, 148), accent=(255, 84, 104),
+                         border=(80, 34, 42), card=(22, 12, 15), card2=(34, 18, 22), card3=(50, 26, 32),
+                         on_accent=(255, 245, 247), serif=False, frame=False, look="spot",
+                         glow=[(0.5, 0.30, 700, (88, 18, 32))]),
+    "violet_neon": dict(bg=(9, 6, 16), fg=(246, 242, 255), muted=(160, 150, 190), accent=(190, 128, 255),
+                        border=(66, 46, 106), card=(20, 14, 36), card2=(30, 22, 54), card3=(44, 32, 76),
+                        on_accent=(14, 6, 28), serif=False, frame=False, look="aurora",
+                        glow=[(0.2, 0.25, 640, (70, 24, 110)), (0.85, 0.6, 560, (30, 20, 90))]),
+    "arctic_cyan": dict(bg=(4, 10, 14), fg=(238, 250, 255), muted=(130, 160, 172), accent=(64, 220, 255),
+                        border=(24, 66, 84), card=(10, 22, 30), card2=(16, 32, 42), card3=(24, 46, 60),
+                        on_accent=(2, 16, 22), serif=False, frame=False, look="sweep",
+                        glow=[(0.8, 0.18, 700, (10, 60, 84))]),
 }
 THEME = os.environ.get("NEURAVON_THEME", "emerald_luxe")
 TH = THEMES[THEME]

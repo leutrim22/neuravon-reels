@@ -1,0 +1,6 @@
+{"template":"split","palette":"ember","hook":["Dy biznese.","Vetëm njëri rritet."],
+ "body":{"title":"ME NEURAVON","footer":"PA NEURAVON","items":[
+  {"t":"S'të gjejnë online","d":"Të gjejnë në Google"},
+  {"t":"Përgjigje me orë vonesë","d":"AI përgjigjet menjëherë"},
+  {"t":"Rezervime në fletore","d":"Rezervime automatike"}]},
+ "cta":"Shkruaj “START” në DM"}

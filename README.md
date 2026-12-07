@@ -41,12 +41,33 @@ Check thumbnails first: skip cartoons/illustrations, visible logos, readable sig
 
 FOOTAGE MIX RULE (user's request): every reel combines TECHNOLOGY shots (AI, holograms, code, data/server rooms, digital globe, circuits, robot hands, futuristic UI) with REAL-LIFE shots (people's hands, phones, cafés, shops, offices, city). Typical order: real-life problem → technology solution → real-life result. Never all-tech, never all-real-life.
 
-## THE NEURAVON LOOK = videos/neuravon_reel_02_projektet.mp4 (user's chosen reference, 4 Dec 2026)
-Every reel must look like reel_02: dark, night-time, cinematic footage with blue/violet/cyan light (screens, city lights,
-holograms, servers) mixed with real-life shots; bold modern sans headlines (Inter Display) in white with a light-blue
-second line; lots of dark space; the NEURAVON end card. Use ONLY the themes `midnight_aurora` or `graphite_chrome`
-(alternate them). Do not use noir_gold / ivory_editorial / emerald_luxe anymore. Prefer night / dark / blue-toned clips;
-avoid bright daylight footage unless it is the short real-life middle shot.
+## VARIETY RULE (user's request, 7 Dec 2026) — replaces the old "reel_02 look only" rule
+Every reel must look DIFFERENT from the previous ones: a different animation type, a different layout and a different
+colour palette. Only the NEURAVON brand stays the same on every reel:
+- the logo (white N with the emerald dot, never recoloured), the small top-left NEURAVON bug,
+- the black end card: logo draw-on, "NEURAVON", "Intelligence, engineered.", CTA pill "<DM word> → @neuravonlabs".
+
+### Default engine: Remotion (remotion/)
+`remotion/src/Reel.tsx` = 11.5 s content + 3.5 s fixed end card, 1080x1920, 30 fps, 15 s.
+Templates (animation types) – never the same as either of the previous 2 reels in POSTED.md:
+- `kinetic` – struck-out line, then word-by-word slam headline, then stacked cards (items t/d, title)
+- `chat` – phone mockup, AI agent conversation with typing dots (items b:"me"|"ai", t; footer)
+- `split` – before/after with a sliding divider (items t = before, d = after; title = after label, footer = before label)
+- `orbit` – 3D rotating carousel of cards (items t/d, 3–6 of them; title, footer)
+- `countdown` – giant flipping numbers 3-2-1, one point each (items t/d; footer)
+- `terminal` – typed command log + result line (items t, b:"ok" for green lines; title, footer)
+New templates are welcome (add to src/templates and the map in Reel.tsx) – e.g. stats bars, quiz/poll, timeline, map pins.
+Palettes (in src/brand.tsx): emerald, arctic, ember, violet, crimson, gold, ivory (light). Never the same palette as either
+of the previous 2 reels. Add new palettes freely; keep the logo/end card untouched.
+Workflow: write `remotion/reels/<date>_<HHMM>.json` (template, palette, hook[2], body{title,items,footer}, cta), then
+`cd remotion && npm ci` (first time) and `python3 render.py reels/<file>.json --still 1.5,5,8,10.5` → look at out/*.png,
+fix overflow/overlap, then `python3 render.py reels/<file>.json --pad A|B|C` → videos/neuravon_<date>_<HHMM>.mp4 with music.
+Texts: Albanian, short (≤7 words per headline), correct ë/ç, no emoji in the video, no invented clients/results/prices.
+
+### Optional: footage reels
+The Pixabay/Canva footage pipeline (engine/overlay.py + footage.py) can still be used for variety (max 1 in 3 reels),
+with any of the 9 themes in engine/lib.py (noir_gold, ivory_editorial, midnight_aurora, graphite_chrome, emerald_luxe,
+ember_orange, crimson_noir, violet_neon, arctic_cyan) – again never the same theme/colour as the previous 2 reels.
 
 ## Pre-made reels (made in advance)
 Reels can be made days ahead. Each has its video in videos/, its caption in captions/<date>_<HHMM>.txt and a line in POSTED.md.
