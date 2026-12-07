@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, interpolate, useCurrentFrame, Easing} from 'remotion';
+import {AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, Easing} from 'remotion';
 import {FONT, Rise, FadeOut, clamp} from '../brand';
 import {TplProps} from './types';
 
@@ -29,7 +29,7 @@ const Carousel: React.FC<TplProps> = ({p, body}) => {
       {body.title && <Rise style={{position: 'absolute', top: 260, width: '100%', textAlign: 'center'}}>
         <div style={{color: p.accent, fontSize: 36, fontWeight: 700, letterSpacing: 10}}>{body.title}</div></Rise>}
       <AbsoluteFill style={{perspective: 1800, justifyContent: 'center', alignItems: 'center'}}>
-        <div style={{position: 'relative', width: 640, height: 800, transformStyle: 'preserve-3d', transform: `translateZ(${-R}px) rotateY(${rot}deg) rotateX(-6deg)`}}>
+        <div style={{position: 'relative', width: 680, height: 900, transformStyle: 'preserve-3d', transform: `translateZ(${-R}px) rotateY(${rot}deg) rotateX(-6deg)`}}>
           {body.items.map((it, i) => {
             const a = i * (360 / n);
             const on = i === active;
@@ -38,8 +38,11 @@ const Carousel: React.FC<TplProps> = ({p, body}) => {
                 background: `linear-gradient(160deg, ${p.bg2}, ${p.card})`, border: `2px solid ${on ? p.accent : p.line}`, backfaceVisibility: 'hidden',
                 display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: on ? `0 0 80px ${p.bg2}` : 'none'}}>
                 <div style={{color: p.accent, fontSize: 34, fontWeight: 700, letterSpacing: 6}}>{String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</div>
+                {it.img && <div style={{borderRadius: 22, overflow: 'hidden', border: `1px solid ${p.line}`, height: 330, marginTop: 20}}>
+                  <Img src={staticFile(it.img)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top'}} /></div>}
                 <div>
-                  <div style={{color: p.fg, fontSize: 92, fontWeight: 800, letterSpacing: -2, lineHeight: 1}}>{it.t}</div>
+                  {it.url && <div style={{color: p.accent2, fontSize: 30, fontWeight: 600, marginBottom: 10}}>🌐 {it.url}</div>}
+                  <div style={{color: p.fg, fontSize: it.img ? 76 : 92, fontWeight: 800, letterSpacing: -2, lineHeight: 1}}>{it.t}</div>
                   {it.d && <div style={{color: p.muted, fontSize: 40, marginTop: 24, lineHeight: 1.3}}>{it.d}</div>}
                 </div>
                 <div style={{height: 6, width: on ? '100%' : '30%', background: p.accent, borderRadius: 3}} />

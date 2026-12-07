@@ -1,8 +1,3 @@
-{"template":"orbit","palette":"violet","hook":["Nuk flasim.","Ndërtojmë."],
- "body":{"title":"PROJEKTET TONA","footer":"Radhën e ka projekti yt.","items":[
-  {"t":"MailOK","d":"Monitorim i website-ve, 24/7."},
-  {"t":"FlyEsim","d":"eSIM për udhëtarë."},
-  {"t":"LBauto24","d":"Treg makinash për Ballkanin."},
-  {"t":"Orihost","d":"Hosting i shpejtë dhe i sigurt."},
-  {"t":"GrowthX","d":"Website për agjenci digjitale."}]},
- "cta":"Shkruaj “PROJEKT” në DM"}
+{"template":"kinetic","palette":"violet","hook":["Ende i bën të gjitha me dorë?","Lëre AI-në ta bëjë."],
+ "body":{"title":"AI PËR BIZNESIN TËND","items":[{"t":"Përgjigje","d":"Mesazhet e klientëve, menjëherë."},{"t":"Postime","d":"Ide dhe tekste për rrjetet sociale."},{"t":"Raporte","d":"Shitjet e javës, të përmbledhura."}]},
+ "cta":"Shkruaj “AI” në DM"}

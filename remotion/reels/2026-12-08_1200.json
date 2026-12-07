@@ -1,6 +1,3 @@
-{"template":"split","palette":"ember","hook":["Dy biznese.","Vetëm njëri rritet."],
- "body":{"title":"ME NEURAVON","footer":"PA NEURAVON","items":[
-  {"t":"S'të gjejnë online","d":"Të gjejnë në Google"},
-  {"t":"Përgjigje me orë vonesë","d":"AI përgjigjet menjëherë"},
-  {"t":"Rezervime në fletore","d":"Rezervime automatike"}]},
- "cta":"Shkruaj “START” në DM"}
+{"template":"showcase","palette":"arctic","hook":["PROJEKT NEURAVON","Tregu i makinave për Maqedoninë."],
+ "body":{"items":[{"t":"LBauto24","d":"Kërko makina sipas markës, çmimit dhe statusit të doganës.","url":"lbauto24.com","img":"sites/lbauto24-1.webp","img2":"sites/lbauto24-2.webp","tags":["Shqip · Maqedonisht · English","Dilerë dhe privatë","Filtra të avancuar"]}]},
+ "cta":"Shkruaj “WEB” në DM"}

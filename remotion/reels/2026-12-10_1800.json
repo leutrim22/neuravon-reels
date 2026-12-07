@@ -1,0 +1,8 @@
+{"template":"orbit","palette":"ember","hook":["5 projekte.","Të gjitha live."],
+ "body":{"title":"PUNA JONË","footer":"Radhën e ka projekti yt.","items":[
+  {"t":"MailOK","d":"Monitorim i website-ve, 24/7.","url":"mailok-liard.vercel.app","img":"sites/mailok-1.webp"},
+  {"t":"FlyEsim","d":"eSIM për udhëtarë.","url":"flyesim.me","img":"sites/flyesim-1.webp"},
+  {"t":"LBauto24","d":"Tregu i makinave të Maqedonisë.","url":"lbauto24.com","img":"sites/lbauto24-1.webp"},
+  {"t":"Orihost","d":"Hosting për bot-e, servera dhe aplikacione.","url":"orihost.com","img":"sites/orihost-1.webp"},
+  {"t":"GrowthX","d":"Website për agjenci web-i.","url":"growthx.site","img":"sites/growthx-1.webp"}]},
+ "cta":"Shkruaj “PROJEKT” në DM"}

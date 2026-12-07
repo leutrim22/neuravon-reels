@@ -7,10 +7,11 @@ import {Split} from './templates/Split';
 import {Orbit} from './templates/Orbit';
 import {Countdown} from './templates/Countdown';
 import {Terminal} from './templates/Terminal';
+import {Showcase} from './templates/Showcase';
 
-export type Item = {t: string; d?: string; b?: string};
+export type Item = {t: string; d?: string; b?: string; img?: string; img2?: string; url?: string; tags?: string[]};
 export type ReelProps = {
-  template: 'kinetic' | 'chat' | 'split' | 'orbit' | 'countdown' | 'terminal';
+  template: 'showcase' | 'kinetic' | 'chat' | 'split' | 'orbit' | 'countdown' | 'terminal';
   palette: keyof typeof PALETTES;
   hook: string[];            // 1–2 lines, the first 2–3 s
   body: {title?: string; items: Item[]; footer?: string};
@@ -18,8 +19,8 @@ export type ReelProps = {
 };
 export const CONTENT = 345;  // 11.5 s of content, then 3.5 s end card
 
-const T = {kinetic: Kinetic, chat: Chat, split: Split, orbit: Orbit, countdown: Countdown, terminal: Terminal};
-const BGMODE = {kinetic: 'grid', chat: 'dots', split: 'plain', orbit: 'rays', countdown: 'grid', terminal: 'dots'} as const;
+const T = {showcase: Showcase, kinetic: Kinetic, chat: Chat, split: Split, orbit: Orbit, countdown: Countdown, terminal: Terminal};
+const BGMODE = {showcase: 'grid', kinetic: 'grid', chat: 'dots', split: 'plain', orbit: 'rays', countdown: 'grid', terminal: 'dots'} as const;
 
 const Progress: React.FC<{c: string}> = ({c}) => {
   const f = useCurrentFrame();

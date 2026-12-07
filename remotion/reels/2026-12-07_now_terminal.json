@@ -1,0 +1,8 @@
+{"template":"terminal","palette":"gold","hook":["Ke një ide?","Ne e bëjmë live."],
+ "body":{"title":"neuravon ~ build","footer":"Nga ideja te produkti.","items":[
+  {"t":"> neuravon build \"rezervime online\""},
+  {"b":"ok","t":"  dizajni ............ gati"},
+  {"b":"ok","t":"  website + AI agent . gati"},
+  {"b":"ok","t":"  automatizimet ...... gati"},
+  {"b":"ok","t":"✓ live në internet"}]},
+ "cta":"Shkruaj “IDE” në DM"}

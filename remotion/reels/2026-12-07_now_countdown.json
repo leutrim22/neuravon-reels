@@ -1,0 +1,6 @@
+{"template":"countdown","palette":"crimson","hook":["3 SHENJA","që biznesi yt ka nevojë për automatizim."],
+ "body":{"footer":"Sa shenja ke ti?","items":[
+  {"t":"Përgjigjesh të njëjtat pyetje çdo ditë.","d":"AI i mëson një herë dhe përgjigjet gjithmonë."},
+  {"t":"Rezervimet i mban në fletore.","d":"Një sistem i mban vetë, pa gabime."},
+  {"t":"Mesazhet e natës mbeten pa përgjigje.","d":"Klienti nuk pret deri në mëngjes."}]},
+ "cta":"Shkruaj “AUTO” në DM"}

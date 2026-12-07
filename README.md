@@ -64,6 +64,18 @@ Workflow: write `remotion/reels/<date>_<HHMM>.json` (template, palette, hook[2],
 fix overflow/overlap, then `python3 render.py reels/<file>.json --pad A|B|C` → videos/neuravon_<date>_<HHMM>.mp4 with music.
 Texts: Albanian, short (≤7 words per headline), correct ë/ç, no emoji in the video, no invented clients/results/prices.
 
+
+### MUSIC RULE (user, 7 Dec 2026): no more soft pads
+Every reel gets an original, energetic beat from engine/beats.py (styles house, trap, phonk, afro, edm; --seed changes
+key/chords/melody). Pass it with render.py --beat <style> --seed <n>; never the same style as the previous reel.
+Real trending songs cannot be embedded (copyright; Instagram's music library is only available inside the app).
+
+### REAL WEBSITES RULE (user, 7 Dec 2026)
+Whenever a reel mentions a website/project NEURAVON built, show its REAL name, REAL domain and REAL screenshots
+(remotion/public/sites/*.webp, template `showcase` or `orbit` with img/url). Domains: MailOK mailok-liard.vercel.app,
+FlyEsim flyesim.me, LBauto24 lbauto24.com, Orihost orihost.com, GrowthX growthx.site. Put the domain in the caption too.
+Only state facts visible on the real site; never invent features, numbers or clients.
+
 ### Optional: footage reels
 The Pixabay/Canva footage pipeline (engine/overlay.py + footage.py) can still be used for variety (max 1 in 3 reels),
 with any of the 9 themes in engine/lib.py (noir_gold, ivory_editorial, midnight_aurora, graphite_chrome, emerald_luxe,

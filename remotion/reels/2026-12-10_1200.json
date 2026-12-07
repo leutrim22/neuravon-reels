@@ -1,0 +1,7 @@
+{"template":"chat","palette":"crimson","hook":["DM pa përgjigje","= klient i humbur."],
+ "body":{"title":"AI Agent · Instagram","footer":"AI përgjigjet në Instagram, 24/7.","items":[
+  {"b":"me","t":"A jeni hapur të dielën?"},
+  {"b":"ai","t":"Po! Të dielën jemi hapur 10:00–16:00. T'ju rezervoj një orar?"},
+  {"b":"me","t":"Po, ora 12:00 🙏"},
+  {"b":"ai","t":"U krye ✓ Ju presim të dielën në 12:00."}]},
+ "cta":"Shkruaj “AGENT” në DM"}
