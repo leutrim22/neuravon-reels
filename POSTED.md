@@ -15,3 +15,4 @@ Every run adds one line: date | slot | file | topic | hook | theme. Read this be
 2026-12-09 | 18:00 | videos/neuravon_2026-12-09_1800.mp4 | NEURAVON vision – who we are | "Ne nuk bëjmë" | midnight_aurora + pixabay [212404, 352566, 216724] | caption: captions/2026-12-09_1800.txt
 2026-12-10 | 12:00 | videos/neuravon_2026-12-10_1200.mp4 | Orihost – fast, secure hosting | "Website i ngadaltë?" | graphite_chrome + pixabay [3188, 14900, 131161] | caption: captions/2026-12-10_1200.txt
 2026-12-10 | 18:00 | videos/neuravon_2026-12-10_1800.mp4 | From sketch to live product | "Gjithçka nis" | midnight_aurora + pixabay [24449, 4733, 168485] | caption: captions/2026-12-10_1800.txt
+2026-12-07 | now (user request) | videos/neuravon_2026-12-07_sherbimet.mp4 | Services: website, hosting, domain, email | "Biznesi juaj, online." | user-supplied video (NEURAVON_Sherbimet_Cinematic) | caption: captions/2026-12-07_sherbimet.txt
