@@ -73,7 +73,7 @@ Real trending songs cannot be embedded (copyright; Instagram's music library is 
 ### REAL WEBSITES RULE (user, 7 Dec 2026)
 Whenever a reel mentions a website/project NEURAVON built, show its REAL name, REAL domain and REAL screenshots
 (remotion/public/sites/*.webp, template `showcase` or `orbit` with img/url). Domains: MailOK mailok-liard.vercel.app,
-FlyEsim flyesim.me, LBauto24 lbauto24.com, Orihost orihost.com, GrowthX growthx.site. Put the domain in the caption too.
+FlyEsim flyesim.me, LBauto24 lbauto24.com, Orihost orihost.com, GrowthX growthx.site, Karadaku karadaku.com. Put the domain in the caption too.
 Only state facts visible on the real site; never invent features, numbers or clients.
 
 ### Optional: footage reels

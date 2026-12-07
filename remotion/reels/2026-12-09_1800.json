@@ -1,3 +1,3 @@
-{"template":"showcase","palette":"ivory","hook":["PROJEKT NEURAVON","Internet që kur zbret nga avioni."],
- "body":{"items":[{"t":"FlyEsim","d":"eSIM për udhëtime: zgjidh paketën, skano QR-në dhe je online, pa kartë SIM fizike.","url":"flyesim.me","img":"sites/flyesim-1.webp","img2":"sites/flyesim-2.webp","tags":["200+ shtete","QR në sekonda","Pa SIM fizike"]}]},
+{"template":"showcase","palette":"emerald","hook":["PROJEKT NEURAVON","Website për klubin e alpinistëve."],
+ "body":{"items":[{"t":"Karadaku","d":"Shoqata Bjeshkatare Alpiniste nga Likova: ecjet e radhës, galeria dhe njoftime me email.","url":"karadaku.com","img":"sites/karadaku-1.webp","img2":"sites/karadaku-2.webp","tags":["Ecjet e radhës","Njoftime me email","Galeri + WhatsApp"]}]},
  "cta":"Shkruaj “WEB” në DM"}
