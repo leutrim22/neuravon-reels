@@ -1,0 +1,8 @@
+{"template":"terminal","palette":"ivory","hook":["Mesazh në WhatsApp:","“A keni vend nesër?”"],
+ "body":{"title":"neuravon ~ whatsapp-agent","footer":"Ti merresh me punën.","items":[
+  {"t":"> mesazh i ri: WhatsApp"},
+  {"b":"ok","t":"  lexon pyetjen ........ ok"},
+  {"b":"ok","t":"  kontrollon kalendarin  ok"},
+  {"b":"ok","t":"  propozon një orar .... ok"},
+  {"b":"ok","t":"✓ rezervimi u konfirmua"}]},
+ "cta":"Shkruaj “AI” në DM"}
