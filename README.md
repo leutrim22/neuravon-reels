@@ -56,8 +56,9 @@ Templates (animation types) – never the same as either of the previous 2 reels
 - `orbit` – 3D rotating carousel of cards (items t/d, 3–6 of them; title, footer)
 - `countdown` – giant flipping numbers 3-2-1, one point each (items t/d; footer)
 - `terminal` – typed command log + result line (items t, b:"ok" for green lines; title, footer)
+- `poll` – Instagram-style quiz: answer pills A/B/C get ticked one by one and reveal a line (items t/d; title = "question|answer header", footer = "takeaway|small line")
 New templates are welcome (add to src/templates and the map in Reel.tsx) – e.g. stats bars, quiz/poll, timeline, map pins.
-Palettes (in src/brand.tsx): emerald, arctic, ember, violet, crimson, gold, ivory (light). Never the same palette as either
+Palettes (in src/brand.tsx): emerald, arctic, ember, violet, crimson, gold, lime, ivory (light). Never the same palette as either
 of the previous 2 reels. Add new palettes freely; keep the logo/end card untouched.
 Workflow: write `remotion/reels/<date>_<HHMM>.json` (template, palette, hook[2], body{title,items,footer}, cta), then
 `cd remotion && npm ci` (first time) and `python3 render.py reels/<file>.json --still 1.5,5,8,10.5` → look at out/*.png,

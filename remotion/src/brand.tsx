@@ -13,11 +13,12 @@ export const PALETTES: Record<string, Pal> = {
   violet:  {bg: '#08050F', bg2: '#2A1250', fg: '#F7F2FF', muted: '#A396C2', accent: '#B57BFF', accent2: '#DABDFF', card: '#140C24', line: '#3A2763', dark: true},
   crimson: {bg: '#0A0507', bg2: '#3D0A16', fg: '#FFF4F6', muted: '#B08C94', accent: '#FF5468', accent2: '#FF9AA6', card: '#1A0B0F', line: '#4E1E28', dark: true},
   gold:    {bg: '#09090A', bg2: '#2C2414', fg: '#F4EEE4', muted: '#A39A8B', accent: '#D4AF6A', accent2: '#EBD3A2', card: '#161412', line: '#3E3526', dark: true},
+  lime:    {bg: '#070A04', bg2: '#1F2A08', fg: '#F8FFE8', muted: '#9AA586', accent: '#C5F23A', accent2: '#E2FF8A', card: '#10150A', line: '#2F3A16', dark: true},
   ivory:   {bg: '#F2EDE4', bg2: '#E3DACB', fg: '#121211', muted: '#6E685F', accent: '#0F6B4E', accent2: '#1A4D3C', card: '#FBF8F2', line: '#CFC6B6', dark: false},
 };
 
 /* Background: grid drift + glow, style varies per template */
-export const Bg: React.FC<{p: Pal; mode?: 'grid' | 'dots' | 'rays' | 'plain'}> = ({p, mode = 'grid'}) => {
+export const Bg: React.FC<{p: Pal; mode?: 'grid' | 'dots' | 'rays' | 'stripes' | 'plain'}> = ({p, mode = 'grid'}) => {
   const f = useCurrentFrame();
   const shift = (f * 0.6) % 90;
   const gy = interpolate(f, [0, 450], [650, 1250]);
@@ -26,6 +27,7 @@ export const Bg: React.FC<{p: Pal; mode?: 'grid' | 'dots' | 'rays' | 'plain'}> =
     mode === 'grid' ? {backgroundImage: `linear-gradient(${lineC} 1px, transparent 1px), linear-gradient(90deg, ${lineC} 1px, transparent 1px)`, backgroundSize: '90px 90px', backgroundPosition: `0 ${shift}px`}
     : mode === 'dots' ? {backgroundImage: `radial-gradient(${lineC.replace('0.045', '0.12').replace('0.06', '0.14')} 2px, transparent 2px)`, backgroundSize: '48px 48px', backgroundPosition: `${shift / 2}px 0`}
     : mode === 'rays' ? {background: `conic-gradient(from ${f * 0.3}deg at 50% 40%, transparent 0deg, ${p.bg2} 20deg, transparent 40deg, transparent 90deg, ${p.bg2} 110deg, transparent 130deg, transparent 200deg, ${p.bg2} 220deg, transparent 240deg)`, opacity: 0.5}
+    : mode === 'stripes' ? {backgroundImage: `repeating-linear-gradient(135deg, ${lineC} 0px, ${lineC} 2px, transparent 2px, transparent 64px)`, backgroundPosition: `${shift}px 0`}
     : {};
   return (
     <AbsoluteFill style={{backgroundColor: p.bg, overflow: 'hidden'}}>

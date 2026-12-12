@@ -1,0 +1,6 @@
+{"template":"poll","palette":"lime","hook":["PYETJE E SHPEJTË","Ku të shkon koha çdo ditë?"],
+ "body":{"title":"Zgjidh një:|Të treja i bën AI.","footer":"Fillo nga ajo që të ha kohë.|Ne e ndërtojmë për biznesin tënd.","items":[
+  {"t":"Përgjigje në DM","d":"AI agjent përgjigjet 24/7"},
+  {"t":"Rezervime dhe termine","d":"AI cakton orarin vetë"},
+  {"t":"Fatura dhe tabela","d":"automatizimi i plotëson vetë"}]},
+ "cta":"Shkruaj “KOHË” në DM"}
