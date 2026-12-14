@@ -14,6 +14,7 @@ export const PALETTES: Record<string, Pal> = {
   crimson: {bg: '#0A0507', bg2: '#3D0A16', fg: '#FFF4F6', muted: '#B08C94', accent: '#FF5468', accent2: '#FF9AA6', card: '#1A0B0F', line: '#4E1E28', dark: true},
   gold:    {bg: '#09090A', bg2: '#2C2414', fg: '#F4EEE4', muted: '#A39A8B', accent: '#D4AF6A', accent2: '#EBD3A2', card: '#161412', line: '#3E3526', dark: true},
   lime:    {bg: '#070A04', bg2: '#1F2A08', fg: '#F8FFE8', muted: '#9AA586', accent: '#C5F23A', accent2: '#E2FF8A', card: '#10150A', line: '#2F3A16', dark: true},
+  rose:    {bg: '#0B0509', bg2: '#3A0D2E', fg: '#FFF3FA', muted: '#B391A6', accent: '#FF4FB8', accent2: '#FF9BD6', card: '#1A0B15', line: '#4A1D3D', dark: true},
   ivory:   {bg: '#F2EDE4', bg2: '#E3DACB', fg: '#121211', muted: '#6E685F', accent: '#0F6B4E', accent2: '#1A4D3C', card: '#FBF8F2', line: '#CFC6B6', dark: false},
 };
 
