@@ -1,0 +1,6 @@
+{"template":"split","palette":"violet","hook":["Pyeti për çmimin.","Dhe s'u kthye më."],
+ "body":{"title":"ME AUTOMATIZIM","footer":"PA AUTOMATIZIM","items":[
+  {"t":"Harron ta ndjekësh","d":"Kujtesë automatike nesër"},
+  {"t":"Oferta humbet në DM","d":"Oferta i shkon menjëherë"},
+  {"t":"Klienti të harron","d":"Klienti të kujton ty"}]},
+ "cta":"Shkruaj “NDIQ” në DM"}
