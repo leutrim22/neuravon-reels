@@ -1,0 +1,7 @@
+{"template":"orbit","palette":"emerald","hook":["Të kërkojnë online.","A të gjejnë?"],
+ "body":{"title":"KU TË KËRKON KLIENTI","footer":"Nëse s'të gjen, shkon te tjetri.","items":[
+  {"t":"Google Maps","d":"Adresa, orari dhe telefoni – të sakta."},
+  {"t":"Website","d":"Hapet shpejt në telefon."},
+  {"t":"Instagram","d":"Përgjigje edhe pas orarit."},
+  {"t":"WhatsApp","d":"Një klik për të të shkruar."}]},
+ "cta":"Shkruaj “ONLINE” në DM"}
