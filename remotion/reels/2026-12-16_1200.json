@@ -1,0 +1,7 @@
+{"template":"chat","palette":"gold","hook":["Dyqani mbyllet.","Shitja vazhdon."],
+ "body":{"title":"AI Agent · Shitje","footer":"AI shet edhe pas orarit.","items":[
+  {"b":"me","t":"A e keni këtë xhaketë në masën M?"},
+  {"b":"ai","t":"Po, e kemi në M, në të zezë dhe në gri. Cilën ngjyrë e doni?"},
+  {"b":"me","t":"Të zezën. Si ta porosis?"},
+  {"b":"ai","t":"Më shkruani emrin dhe adresën, unë e regjistroj porosinë ✓"}]},
+ "cta":"Shkruaj “SHITJE” në DM"}
