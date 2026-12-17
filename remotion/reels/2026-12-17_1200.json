@@ -1,0 +1,7 @@
+{"template":"lingo","palette":"ember","hook":["Klienti nuk flet shqip?","AI-ja i përgjigjet në gjuhën e tij."],
+ "body":{"title":"DIASPORA · TURISTËT · KLIENTËT E HUAJ","items":[
+  {"b":"DE","t":"Habt ihr morgen einen Termin frei?","d":"Ja! Um wie viel Uhr passt es Ihnen?","tags":["Hallo","Gjermanisht"]},
+  {"b":"IT","t":"Siete aperti domenica?","d":"Sì! Vuole prenotare un tavolo?","tags":["Ciao","Italisht"]},
+  {"b":"EN","t":"Can I book for 4 people tonight?","d":"Of course! What time works for you?","tags":["Hello","Anglisht"]}],
+  "footer":"Një AI agjent. Gjuha e klientit.|Shqip · Deutsch · Italiano · English"},
+ "cta":"Shkruaj “GJUHË” në DM"}

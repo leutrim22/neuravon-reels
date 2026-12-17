@@ -57,6 +57,7 @@ Templates (animation types) – never the same as either of the previous 2 reels
 - `countdown` – giant flipping numbers 3-2-1, one point each (items t/d; footer)
 - `terminal` – typed command log + result line (items t, b:"ok" for green lines; title, footer)
 - `stack` – exploded 3D website: the page tilts isometric, layers lift apart and light up one per point, then snap back (items t/d, 3 of them; title; footer = "closing line|small line")
+- `lingo` – multilingual AI agent: greeting slot-machine hook, language pills (DE/IT/EN) on top, one conversation per language decodes letter by letter and slides to the next, then a takeaway (items b = code, t = customer, d = AI reply, tags = [greeting, language name in Albanian]; title; footer = "takeaway|small line")
 - `poll` – Instagram-style quiz: answer pills A/B/C get ticked one by one and reveal a line (items t/d; title = "question|answer header", footer = "takeaway|small line")
 New templates are welcome (add to src/templates and the map in Reel.tsx) – e.g. stats bars, quiz/poll, timeline, map pins.
 Palettes (in src/brand.tsx): emerald, arctic, ember, violet, crimson, gold, lime, rose, ivory (light). Never the same palette as either
