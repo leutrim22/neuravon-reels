@@ -1,0 +1,6 @@
+{"template":"poll","palette":"crimson","hook":["TERMIN I HUMBUR","Klienti nuk erdhi. Pse?"],
+ "body":{"title":"Pse nuk erdhi?|AI e zgjidh vetë.","footer":"Termini nuk harrohet më.|Ne e lidhim me rezervimet e tua.","items":[
+  {"t":"E harroi terminin","d":"kujtesë një ditë para"},
+  {"t":"Donte ta ndryshonte","d":"ndryshon orarin me një klik"},
+  {"t":"Nuk e konfirmoi","d":"konfirmim në WhatsApp"}]},
+ "cta":"Shkruaj “TERMIN” në DM"}
