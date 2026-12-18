@@ -1,0 +1,10 @@
+{"template":"terminal","palette":"lime","hook":["Klientë kudo?","Një listë, vetvetiu."],
+ "body":{"title":"neuravon ~ klientet","footer":"Asnjë klient nuk humbet.","items":[
+  {"t":"> klient i ri: Instagram DM"},
+  {"b":"ok","t":"  ruan emrin dhe pyetjen  ok"},
+  {"t":"> klient i ri: WhatsApp"},
+  {"b":"ok","t":"  shtohet në listë ...... ok"},
+  {"t":"> klient i ri: formulari"},
+  {"b":"ok","t":"  njoftim në telefon .... ok"},
+  {"b":"ok","t":"✓ të gjithë në një vend"}]},
+ "cta":"Shkruaj “LISTA” në DM"}
