@@ -1,0 +1,3 @@
+{"template":"kinetic","palette":"gold","hook":["Vlerësime pa përgjigje.","AI shkruan, ti miraton."],
+ "body":{"title":"VLERËSIMET NË GOOGLE","items":[{"t":"Lexon","d":"Çdo vlerësim të ri, menjëherë."},{"t":"Shkruan","d":"Përgjigje me emrin e klientit."},{"t":"Ti miraton","d":"Një klik dhe publikohet."}]},
+ "cta":"Shkruaj “GOOGLE” në DM"}
