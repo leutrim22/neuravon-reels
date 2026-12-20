@@ -1,0 +1,8 @@
+{"template":"flow","palette":"cobalt","hook":["Porosi e re","Ti s'prek asgjë."],
+ "body":{"title":"> një porosi, pa punë me dorë","footer":"Ti merru me klientët.|Letrat i bën sistemi.","items":[
+  {"t":"Porosia mbërrin","d":"nga website ose Instagram"},
+  {"t":"Konfirmim te klienti","d":"mesazh automatik, menjëherë"},
+  {"t":"Fatura krijohet","d":"me të dhënat e porosisë"},
+  {"t":"Stoku përditësohet","d":"pa numëruar me dorë"},
+  {"t":"Ti merr njoftim","d":"në telefon, gjithçka gati"}]},
+ "cta":"Shkruaj “AUTO” në DM"}

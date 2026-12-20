@@ -58,9 +58,10 @@ Templates (animation types) – never the same as either of the previous 2 reels
 - `terminal` – typed command log + result line (items t, b:"ok" for green lines; title, footer)
 - `stack` – exploded 3D website: the page tilts isometric, layers lift apart and light up one per point, then snap back (items t/d, 3 of them; title; footer = "closing line|small line")
 - `lingo` – multilingual AI agent: greeting slot-machine hook, language pills (DE/IT/EN) on top, one conversation per language decodes letter by letter and slides to the next, then a takeaway (items b = code, t = customer, d = AI reply, tags = [greeting, language name in Albanian]; title; footer = "takeaway|small line")
+- `flow` – one event triggers a chain: notification drops in (hook[0] = notification text, hook[1] = headline), then a vertical rail draws itself and a glowing pulse lights each step card (items t/d, 3–5; title = rail header; footer = "takeaway|small line")
 - `poll` – Instagram-style quiz: answer pills A/B/C get ticked one by one and reveal a line (items t/d; title = "question|answer header", footer = "takeaway|small line")
 New templates are welcome (add to src/templates and the map in Reel.tsx) – e.g. stats bars, quiz/poll, timeline, map pins.
-Palettes (in src/brand.tsx): emerald, arctic, ember, violet, crimson, gold, lime, rose, ivory (light). Never the same palette as either
+Palettes (in src/brand.tsx): emerald, arctic, ember, violet, crimson, gold, lime, rose, cobalt (royal blue), ivory (light). Never the same palette as either
 of the previous 2 reels. Add new palettes freely; keep the logo/end card untouched.
 Workflow: write `remotion/reels/<date>_<HHMM>.json` (template, palette, hook[2], body{title,items,footer}, cta), then
 `cd remotion && npm ci` (first time) and `python3 render.py reels/<file>.json --still 1.5,5,8,10.5` → look at out/*.png,
