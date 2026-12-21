@@ -1,0 +1,6 @@
+{"template":"countdown","palette":"ivory","hook":["PARA FESTAVE","Ti pushon. Klientët shkruajnë."],
+ "body":{"footer":"Festo i qetë. AI përgjigjet.","items":[
+  {"t":"Përditëso orarin e festave.","d":"Në Google Maps, Instagram dhe website."},
+  {"t":"Lëre AI-në të përgjigjet.","d":"Orari dhe pyetjet e shpeshta, në DM."},
+  {"t":"Hap rezervimet për janarin.","d":"Klienti zgjedh terminin, ti e gjen gati."}]},
+ "cta":"Shkruaj “FESTA” në DM"}
