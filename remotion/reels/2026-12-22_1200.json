@@ -1,0 +1,8 @@
+{"template":"sort","palette":"arctic","hook":["AI APO TI?","Kush e merr mesazhin?"],
+ "body":{"title":"Mesazhet e sotme|AI përgjigjet|Te ti","footer":"AI merr rutinën. Ti vendimet.|Asnjë mesazh nuk humbet.","items":[
+  {"b":"ai","t":"Deri në sa jeni hapur sot?","d":"Orari u dërgua"},
+  {"b":"me","t":"Porosia ime erdhi e dëmtuar.","d":"Ankesë, me përmbledhje"},
+  {"b":"ai","t":"Keni vend nesër në ora 10?","d":"Termini u rezervua"},
+  {"b":"me","t":"Dua ofertë për 50 copë.","d":"Kërkesë e veçantë"},
+  {"b":"ai","t":"Ku ndodheni saktësisht?","d":"Lokacioni u dërgua"}]},
+ "cta":"Shkruaj “AI” në DM"}
