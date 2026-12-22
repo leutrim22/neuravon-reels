@@ -1,0 +1,47 @@
+# NEURAVON short films: how to make one
+
+One film a day for @neuravonlabs, 18:00. 28 to 38 seconds, 1080x1920, 24 fps, English voice and subtitles.
+The first one is `ep01.py` ("2:47 AM"). Copy it, don't start from zero.
+
+## Story comes first
+Our reels hold people for about 3 seconds on average. So:
+1. **The first second is an event, not a mood.** A phone lights up, a door opens, a message arrives. Something is already wrong. No scenery, no logo, no "imagine".
+2. **One person, one want, one problem.** Tell it in first person, present tense, as the character. Name the exact thing: a time, a message, an object.
+3. **Make the viewer ask a question by second 3** and hold the answer until near the end.
+4. **It gets worse before it gets better.** The middle beat raises the cost (it's my fault, it's live, someone already saw it).
+5. **The turn is the product at work**, 5 to 8 seconds, shown on the real dashboard. Never a feature list.
+6. **Payoff returns to the opening object** (the same phone, the same door), changed.
+7. **Last line is a thought worth repeating**, under 9 words, not a slogan about us. Then logo and address.
+Lines are short enough to say in one breath. If a line describes what the picture already shows, cut it.
+Read the script aloud in your head: would a friend keep listening? If not, rewrite before rendering anything.
+
+## Truth rules
+- Stories are fiction about ordinary builders. Never present one as a real customer, never invent reviews, user numbers, prices or statistics.
+- Only show what NEURAVON Scan does today: leaked keys, open tables and buckets, exposed files, headers, 5 chatbot checks, 9 agent checks, fix prompts, automatic scan after deploys (Pro). Email alerts are not live yet.
+- Sample apps are called my-saas, booking-app or shop-bot. Mail addresses end in .example. Secrets are always masked.
+- Screens are the real product (`ui/`, taken from the app with sample data). Don't redraw or restyle them.
+- The character is invented. Don't model him on a real person. No blood, weapons or hooded-hacker clichés.
+
+## The kit
+- `human.py`: realistic person from the MakeHuman base mesh (CC0): pose by IK, cloth-simulated hoodie (`cloth_desk.npz` is the saved result for the desk pose), strand hair, brows, stubble, headphones. `person(seat, hands, look, lean, hood=colour, hair=colour, skin=colour, targets=[(name,weight)], beard=, phones_=, cache=name)`. A new pose needs a new `cache` name; the cloth then simulates once (about 3 min). Women: replace the two `male` targets in `load()` with the `female` ones.
+- `room.py`: night/dawn room, cameras in `CAM`: phone, face, side (over the shoulder), hands, back, desk. `python3 room.py <out> <cam> <screen 0|1|2> <night|dawn> <w> <h> <samples> [light] [screen light]`
+- `ext.py`: apartment building at night or morning. `setb.py`: materials, lights, cameras, box/lathe/tube/quad.
+- `plates/`: finished 1152x2048 frames with depth and phone corners. Reuse at most half of a film's shots; make at least 2 new ones, with a new place, prop, outfit or light, so no two films look alike.
+- `dep.py <name>`: full-size depth for a new camera (needed for the camera move).
+- `ep01.py` (picture), `ep01_score.py` (music and sound), `ep01_voice.py` (narrator).
+
+## Order of work
+1. Story and shot list, then voice (gives the timing), then the edit points. 2. Previews at 360x640, 20 samples: look at every shot. 3. Final frames at 1152x2048, 28 to 44 samples, in the background, about 4 to 12 min each. 4. Score. 5. `python3 epNN.py s <seconds...>` draws `sheet.jpg`: check it. 6. Render in two halves, join, add sound at -14.5 LUFS.
+
+## Lessons
+- Focus on the eye nearest the camera (room.py does this for `face`). Skin goes pale and waxy under strong front light; keep it low and from one side.
+- Camera moves: small. dx up to about .02 m, dz up to .15 m at 2 m distance, less up close. Use zoom for the rest. Bigger moves bend edges.
+- Glow (`finish(..., bloom)`): .05 to .10 for bright shots, .25 for night. More looks cheap.
+- Subtitles sit at y 1400 to 1590. Keep faces and screens' key numbers above that.
+- Sound: something physical every few seconds (buzz, keys, footsteps, breath). Silence for half a second before the turn works better than louder music.
+
+## Plates in the library
+v_phone (night, phone on desk), v_phoned (same, dawn), v_face (three-quarter face, warm lamp behind), v_back (wide from behind, night), v_dawn (same, sunrise), v_side1 (over the shoulder, score 4, red), v_side2 (same, score 100, lime), v_hands (typing).
+`phone([(time, mine?, text)...], clock, t)` draws the live chat; `glass(plate, picture, brightness)` lays any 760x1644 picture onto the phone.
+Fresh product screens: build the neuravon-scan repo with NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:5999, run `ui/mock_supabase.py` beside it and `ui/shoot.py`.
+Long renders: start them with `setsid nohup ... &` and poll in calls under 10 minutes. Never run two renders at once.

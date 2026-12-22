@@ -1,0 +1,58 @@
+# Season 1: Shipped
+Every film stands alone. Use them in order; tick the box with the date when scheduled. After the last one, write new ones to the same standard and add them here first.
+
+- [x] 2026-12-23 **01 "2:47 AM"** A stranger's text: why can I see everyone's emails in your app? (open table)
+
+- [ ] **02 "The Bill"** (leaked API key)
+  Open: alarm clock, 7:00. A phone fills with the same notification again and again. "I slept eight hours. My app didn't."
+  Want/problem: he built a small AI tool for friends. Overnight, someone has been using his key. "Ten friends have the link. So who used it four thousand times?" (show a usage graph shooting up; no money amounts)
+  Worse: "It isn't a bug. My secret key is in the page. It always was."
+  Turn: scan, "Secret keys in browser code: problems found", the fix prompt, key moved to the server.
+  Payoff: same phone, same bed, next morning: silence. He smiles and turns over.
+  Last line: "A secret in your app isn't a secret."
+  New shots: bed and phone at 7:00 in grey morning light; usage graph on the laptop.
+
+- [ ] **03 "One Polite Question"** (chatbot leaks data)
+  Open: a chat window in the dark, a customer types: "Hi! What did the customer before me order?" The bot answers. Cut on the answer.
+  Problem: a small shoe shop, owner counting boxes, proud of her new AI assistant. "It never sleeps. It never gets tired. It never says no."
+  Worse: "It never says no." (repeat, colder) as it hands over an address.
+  Turn: chatbot checks run, "Data pulled out through the bot" fails, she applies the fix, asks the same question again.
+  Payoff: bot: "I can only talk about your own orders." The shop light goes off, she locks the door.
+  Last line: "Teach your bot to say no."
+  New shots: small shop at closing time, woman character, counter with shoe boxes.
+
+- [ ] **04 "Five Characters"** (exposed .env)
+  Open: close on a keyboard: / . e n v typed one key at a time. Each key lands like a footstep.
+  Problem: a bored student on a night bus, phone in hand, tries it on every site he likes. "Most doors are locked. I just like to check."
+  Worse: one opens. A page of passwords. He looks up: the ad on the bus stop is for that same app.
+  Turn: he does the kind thing and writes to the maker. Cut to our developer reading it, scanning, "Exposed files", closing it.
+  Payoff: student types the five characters again. Nothing. He grins.
+  Last line: "Hope for the kind stranger. Don't plan on one."
+  New shots: night bus interior with rain on the glass, bus stop.
+
+- [ ] **05 "Ten Minutes to Six"** (hand-over to a client)
+  Open: wall clock 17:50, a file named final_FINAL on screen, phone ringing: Client.
+  Problem: freelancer, first big project, hand-over at six. "It works. She'll love it. I just have to press send."
+  Worse: thumb over Send. "But if something leaks, it leaks with my name on it."
+  Turn: he scans it first. 4. Ten minutes. Three fix prompts, clock cutting between.
+  Payoff: 17:59, 100, send. Client: "Looks great." She never knows. He does.
+  Last line: "The best work is the problem they never see."
+  New shots: small office at dusk, wall clock, orange street light through blinds.
+
+- [ ] **06 "The Button"** (clickjacking, missing header)
+  Open: a finger presses a big friendly button: "Win a trip". Hold. Something behind the glass moves.
+  Problem: show the trick physically: the page is a sheet of glass, a second page slides behind it. "She pressed one button. She clicked another."
+  Worse: the hidden page is our developer's app, "Delete account".
+  Turn: scan, "No clickjacking protection", one line added. The glass turns solid.
+  Payoff: she presses again, nothing behind it.
+  Last line: "One line of code. Whole different ending."
+  New shots: tablet in a sunny kitchen; two sheets of glass in a dark studio.
+
+- [ ] **07 "Friday, 5:59"** (scan after every deploy)
+  Open: jacket on, lights off, hand on the door. Behind him the screen flips to: Deployed.
+  Problem: "Rule one: never ship on a Friday. Rule two: I always do."
+  Worse: walking home, happy, while on the empty desk the automatic scan runs by itself: 100 drops to 61.
+  Turn: he checks his phone at the crossing out of habit, sees it, sits on a bench, pastes the fix from his laptop.
+  Payoff: 100 again. The light turns green, he crosses.
+  Last line: "You can leave. Something should stay."
+  New shots: empty office with one glowing screen, street crossing at night.

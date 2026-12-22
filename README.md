@@ -89,3 +89,8 @@ ember_orange, crimson_noir, violet_neon, arctic_cyan) – again never the same t
 Reels can be made days ahead. Each has its video in videos/, its caption in captions/<date>_<HHMM>.txt and a line in POSTED.md.
 Buffer's free plan holds only 10 scheduled posts, so some pre-made reels are not in Buffer yet: the daily task then only
 schedules the existing video + caption (no new video) when its day comes.
+
+## Cinematic films (film/) — daily 18:00 reel from 23 Dec 2026
+The user asked on 22 Dec 2026 for one movie-style reel a day in ENGLISH, with better storytelling, realistic characters and the
+real NEURAVON Scan dashboard on the screens. Read film/FILM.md and film/EPISODES.md. For these, the rules above about Albanian
+text, the fixed end card and "no faces" do not apply (the characters are invented, computer-made people).
