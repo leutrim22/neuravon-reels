@@ -1,0 +1,7 @@
+{"template":"orbit","palette":"rose","hook":["Dita mbaroi.","Çfarë ndodhi sot?"],
+ "body":{"title":"RAPORTI I MBRËMJES","footer":"Një mesazh në telefon, çdo mbrëmje.","items":[
+  {"t":"Mesazhet","d":"Çfarë u përgjigj AI dhe çfarë pret ty."},
+  {"t":"Rezervimet","d":"Kush vjen nesër dhe në çfarë ore."},
+  {"t":"Porositë","d":"Të reja, të konfirmuara, në pritje."},
+  {"t":"Për ty","d":"Vetëm ato që duan vendimin tënd."}]},
+ "cta":"Shkruaj “RAPORT” në DM"}
