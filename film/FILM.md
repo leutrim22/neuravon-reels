@@ -40,8 +40,16 @@ Read the script aloud in your head: would a friend keep listening? If not, rewri
 - Subtitles sit at y 1400 to 1590. Keep faces and screens' key numbers above that.
 - Sound: something physical every few seconds (buzz, keys, footsteps, breath). Silence for half a second before the turn works better than louder music.
 
+- Lessons from film 02 (24 Dec): screens tear at their edges when the depth move is used on a phone or laptop close up. For those shots keep dx, dy, dz at 0 and use `zoom` and `pan` only; keep the depth move for faces.
+- Lay moving screens onto the plate with `lay()` in ep02.py: it uses a mask (`mm_*.npz`), so hands in front stay in front. One plate then serves every screen.
+- Product screens need a crop where the whole card fits (scale about .9); text cut at the side looks like a mistake. Keep subtitles off cards and check that clocks and numbers are not cut by the frame.
+- Lying down: the seated pose turned on its side is a natural sleeping pose. Eyes and smile come from the MakeHuman `expression/units/caucasian` targets.
+- `person(..., hooded=False)` gives a crew-neck sweater, `specs=material` gives glasses.
+- Scan repo build offline: Google Fonts is blocked, so copy the repo and load Geist with next/font/local. A single critical finding scores 65.
+
 ## Plates in the library
 v_phone (night, phone on desk), v_phoned (same, dawn), v_face (three-quarter face, warm lamp behind), v_back (wide from behind, night), v_dawn (same, sunrise), v_side1 (over the shoulder, score 4, red), v_side2 (same, score 100, lime), v_hands (typing).
+Film 02, grey morning: w_phone (phone on a stand, clock 7:00), w_phonew (same, warm), w_bed1 / w_bed2 / w_bed3 (man in bed: eyes closed / open / smiling asleep, warm), w_side (hands on a laptop, kitchen), w_kface (face with glasses, kitchen). Built by `ep02_set.py`.
 `phone([(time, mine?, text)...], clock, t)` draws the live chat; `glass(plate, picture, brightness)` lays any 760x1644 picture onto the phone.
 Fresh product screens: build the neuravon-scan repo with NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:5999, run `ui/mock_supabase.py` beside it and `ui/shoot.py`.
 Long renders: start them with `setsid nohup ... &` and poll in calls under 10 minutes. Never run two renders at once.

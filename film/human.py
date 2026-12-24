@@ -67,7 +67,7 @@ def fabric(col,name='fab'):
     m=mat(name,col,.93,sheen=.35);nt=m.node_tree;p=nt.nodes['Principled BSDF'];p.inputs['Sheen Roughness'].default_value=.5;co=nt.nodes.new('ShaderNodeTexCoord');w=nt.nodes.new('ShaderNodeTexNoise');w.inputs['Scale'].default_value=1500;w.inputs['Detail'].default_value=2;n=nt.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=300;mx=nt.nodes.new('ShaderNodeValToRGB');mx.color_ramp.elements[0].position=.3;mx.color_ramp.elements[0].color=(*[c*.72 for c in col],1);mx.color_ramp.elements[1].position=.7;mx.color_ramp.elements[1].color=(*[c*1.25 for c in col],1);b=nt.nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=.35;b.inputs['Distance'].default_value=.0012
     for x in(w,n):nt.links.new(co.outputs['Object'],x.inputs['Vector'])
     nt.links.new(n.outputs[0],mx.inputs[0]);nt.links.new(mx.outputs[0],p.inputs['Base Color']);nt.links.new(w.outputs[0],b.inputs['Height']);nt.links.new(b.outputs[0],p.inputs['Normal']);return m
-def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.6,1.14),lean=6,hood=(.05,.056,.068),hair=(.022,.013,.008),skin=(.50,.262,.165),targets=(),beard=True,cloth=True,phones_=True,phm=None,led=None,cache=None):
+def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.6,1.14),lean=6,hood=(.05,.056,.068),hair=(.022,.013,.008),skin=(.50,.262,.165),targets=(),beard=True,cloth=True,phones_=True,phm=None,led=None,cache=None,hooded=True,specs=None):
     V,F=load(targets);R=Rig(V);hip=(R.p('upperleg01.L')+R.p('upperleg01.R'))/2;R.move(np.array(seat)+np.array([0,0,.085])-hip)
     X=(1,0,0)
     for s in 'LR':R.rot(f'upperleg01.{s}',axis((0,0,1),(7 if s=='L' else -7))@axis(X,86));R.rot(f'lowerleg01.{s}',axis(X,-84))
@@ -141,11 +141,29 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
         a=R.p(f'lowerarm02.{s}');b=R.p(f'wrist.{s}');d=(b-a)/np.linalg.norm(b-a);c=b-d*.02;o=lathe([(.034,-.03),(.0375,-.026),(.0365,0),(.037,.022),(.034,.028),(.030,.026)],tuple(c),dk,n=72);o.rotation_euler=Vector(d).to_track_quat('Z','Y').to_euler()
         for v in o.data.vertices:g=1+.022*math.cos(36*math.atan2(v.co.y,v.co.x));v.co.x*=g;v.co.y*=g
     # hood lying on the back and shoulders
-    st=.0055;cx,cy,cz=R.p('neck01')+np.array([0,.004,.012]);X_,Y_,Z_=np.meshgrid(np.arange(-.2,.2,st),np.arange(-.24,.17,st),np.arange(-.17,.13,st),indexing='ij')
-    th=np.arctan2(X_,-Y_);back=.5+.5*np.cos(th);rr_=.083+.020*back;zc=.012+.022*back-.052*(1-back)**1.5;tub=.021+.017*back;rad=np.sqrt((X_/1.06)**2+(Y_+.012)**2);col=np.sqrt((rad-rr_)**2+((Z_-zc)/1.45)**2)-tub
-    pz=-.045;pc=np.sqrt((X_/.118)**2+((Y_+.118+.35*(Z_-pz)*.4)/.047)**2+((Z_-pz)/.095)**2);pouch=(pc-1)*.047;k=.03;hh=np.clip(.5+.5*(pouch-col)/k,0,1);sd=pouch*(1-hh)+col*hh-k*hh*(1-hh)
-    sd+=.0013*np.sin(7*th+26*Z_)*back+.0036*np.sin(52*(Z_+.5*np.abs(X_))+2.5*np.sin(22*X_))*(Y_<-.05)+.003*np.sin(38*X_+60*Z_)*back-.0065*np.exp(-((rad-rr_-.004)/.006)**2)*(Z_>zc)
-    v,t,_,_=marching_cubes(sd,0,spacing=(st,)*3);v+=np.array([-.2,-.24,-.17])+np.array([cx,cy,cz]);me=D.meshes.new('hoodd');me.from_pydata(v.tolist(),[],t[:,::-1].tolist());me.update();me.polygons.foreach_set('use_smooth',[True]*len(t));o=add(me,'hoodd',fb);z_=o.modifiers.new('s','SMOOTH');z_.factor=.5;z_.iterations=2
+    if hooded:
+        st=.0055;cx,cy,cz=R.p('neck01')+np.array([0,.004,.012]);X_,Y_,Z_=np.meshgrid(np.arange(-.2,.2,st),np.arange(-.24,.17,st),np.arange(-.17,.13,st),indexing='ij')
+        th=np.arctan2(X_,-Y_);back=.5+.5*np.cos(th);rr_=.083+.020*back;zc=.012+.022*back-.052*(1-back)**1.5;tub=.021+.017*back;rad=np.sqrt((X_/1.06)**2+(Y_+.012)**2);col=np.sqrt((rad-rr_)**2+((Z_-zc)/1.45)**2)-tub
+        pz=-.045;pc=np.sqrt((X_/.118)**2+((Y_+.118+.35*(Z_-pz)*.4)/.047)**2+((Z_-pz)/.095)**2);pouch=(pc-1)*.047;k=.03;hh=np.clip(.5+.5*(pouch-col)/k,0,1);sd=pouch*(1-hh)+col*hh-k*hh*(1-hh)
+        sd+=.0013*np.sin(7*th+26*Z_)*back+.0036*np.sin(52*(Z_+.5*np.abs(X_))+2.5*np.sin(22*X_))*(Y_<-.05)+.003*np.sin(38*X_+60*Z_)*back-.0065*np.exp(-((rad-rr_-.004)/.006)**2)*(Z_>zc)
+        v,t,_,_=marching_cubes(sd,0,spacing=(st,)*3);v+=np.array([-.2,-.24,-.17])+np.array([cx,cy,cz]);me=D.meshes.new('hoodd');me.from_pydata(v.tolist(),[],t[:,::-1].tolist());me.update();me.polygons.foreach_set('use_smooth',[True]*len(t));o=add(me,'hoodd',fb);z_=o.modifiers.new('s','SMOOTH');z_.factor=.5;z_.iterations=2
+    if not hooded:      # crew neck: a ribbed band where the hood would be
+        lo=[k for k,v in enumerate(gm.data.vertices)];vv=np.array([v.co[:] for v in gm.data.vertices]);c0=R.p('neck01');e_=vv[(vv[:,2]>c0[2]-.06)&(np.hypot(vv[:,0]-c0[0],vv[:,1]-c0[1])<.13)]
+        an=np.linspace(0,2*math.pi,73);pts=[]
+        for q in an[:-1]:
+            d_=np.array([math.cos(q),math.sin(q)]);r2=e_[:,:2]-c0[:2];al=(r2@d_)/np.maximum(np.linalg.norm(r2,axis=1),1e-6);n_=e_[al>.985]
+            pts.append(n_[np.argmax(n_[:,2])] if len(n_) else np.r_[c0[:2]+d_*.065,c0[2]+.01])
+        pts=np.array(pts)
+        for _ in range(6):pts=(np.roll(pts,1,0)+pts*2+np.roll(pts,-1,0))/4
+        for dz,ro in((0,.0075),(-.009,.0075)):
+            q=pts.copy();q[:,2]+=dz;q[:,:2]+=(q[:,:2]-c0[:2])*(-dz*3.2);tube([tuple(x) for x in np.r_[q,q[:2]]],ro,dk)
+    if specs:           # thin glasses
+        el=np.array(bpy.context.scene['eye_l']);er=np.array(bpy.context.scene['eye_r']);ux=(er-el)/np.linalg.norm(er-el);fw=Hm@np.array([0,1.,0]);uz=np.cross(ux,fw);uz=uz if uz@(Hm@np.array([0,0,1.]))>0 else -uz
+        rm=[]
+        for c_,sx in((el,-1),(er,1)):
+            o_=c_+fw*.0265-uz*.002+ux*sx*.0015;tube([tuple(o_+ux*.0235*math.copysign(abs(math.cos(a))**.8,math.cos(a))+uz*.0195*math.copysign(abs(math.sin(a))**.8,math.sin(a))) for a in np.linspace(0,2*math.pi,49)],.0011,specs);rm.append(o_)
+            t0=o_+ux*sx*.0235+uz*.006;ear=c_-fw*.088+ux*sx*.0545+uz*.008;tube([tuple(t0),tuple(t0+ux*sx*.013-fw*.006),tuple(c_-fw*.035+ux*sx*.0475+uz*.007),tuple(ear),tuple(ear-fw*.02-uz*.02)],.0013,specs)
+        tube([tuple(rm[0]+ux*.0235+uz*.004),tuple((rm[0]+rm[1])/2+uz*.007+fw*.002),tuple(rm[1]-ux*.0235+uz*.004)],.0011,specs)
     if phones_:
         ea=[P[np.argmin(np.linalg.norm(rest-np.array([sx*.078,ey_-.088,ez-.012]),axis=1))] for sx in(-1,1)];c=(ea[0]+ea[1])/2;ux=(ea[1]-ea[0]);hw_=np.linalg.norm(ux)/2+.012;ux/=np.linalg.norm(ux);uz=Hm@np.array([0,0,1.]);tp=(top-ez+.012)+.012
         tube([tuple(c+ux*hw_*1.0*math.cos(a)+uz*tp*math.sin(a)) for a in np.linspace(.02,math.pi-.02,48)],.0085,phm)
