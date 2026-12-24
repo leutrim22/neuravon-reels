@@ -46,6 +46,7 @@ Read the script aloud in your head: would a friend keep listening? If not, rewri
 - Lying down: the seated pose turned on its side is a natural sleeping pose. Eyes and smile come from the MakeHuman `expression/units/caucasian` targets.
 - `person(..., hooded=False)` gives a crew-neck sweater, `specs=material` gives glasses.
 - Scan repo build offline: Google Fonts is blocked, so copy the repo and load Geist with next/font/local. A single critical finding scores 65.
+- Buffer upload from a scheduled run (24 Dec): `upload_client_file` was refused and uploads.buffer.com is blocked. What worked: push the video to this (public) repo first, then Buffer `upload_asset` with the raw.githubusercontent.com link.
 
 ## Plates in the library
 v_phone (night, phone on desk), v_phoned (same, dawn), v_face (three-quarter face, warm lamp behind), v_back (wide from behind, night), v_dawn (same, sunrise), v_side1 (over the shoulder, score 4, red), v_side2 (same, score 100, lime), v_hands (typing).

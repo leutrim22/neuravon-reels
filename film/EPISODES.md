@@ -3,7 +3,7 @@ Every film stands alone. Use them in order; tick the box with the date when sche
 
 - [x] 2026-12-23 **01 "2:47 AM"** A stranger's text: why can I see everyone's emails in your app? (open table)
 
-- [ ] **02 "The Bill"** (leaked API key)
+- [x] 2026-12-24 **02 "The Bill"** (leaked API key)
   Open: alarm clock, 7:00. A phone fills with the same notification again and again. "I slept eight hours. My app didn't."
   Want/problem: he built a small AI tool for friends. Overnight, someone has been using his key. "Ten friends have the link. So who used it four thousand times?" (show a usage graph shooting up; no money amounts)
   Worse: "It isn't a bug. My secret key is in the page. It always was."
