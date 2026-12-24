@@ -1,0 +1,35 @@
+{
+ "template": "chat",
+ "palette": "emerald",
+ "hook": [
+  "31 dhjetor.",
+  "Tavolinë për katër?"
+ ],
+ "body": {
+  "title": "AI Agent · Restorant",
+  "footer": "Rezervimi mbyllet, edhe në festa.",
+  "items": [
+   {
+    "b": "me",
+    "t": "Përshëndetje! A keni tavolinë për 4 më 31 dhjetor?"
+   },
+   {
+    "b": "ai",
+    "t": "Po, kemi vend. Në çfarë ore dhe në çfarë emri?"
+   },
+   {
+    "b": "me",
+    "t": "Ora 21:00, në emër të Arbenit."
+   },
+   {
+    "b": "ai",
+    "t": "U rezervua: 4 persona, 31 dhjetor, ora 21:00, Arben."
+   },
+   {
+    "b": "me",
+    "t": "Super, faleminderit!"
+   }
+  ]
+ },
+ "cta": "Shkruaj “AI” në DM"
+}
