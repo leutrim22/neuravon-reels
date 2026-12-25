@@ -2,7 +2,7 @@
 import json,numpy as np,math,os
 from setb import *
 MH=os.environ.get('MH','/home/claude/ext/mh/makehuman/data')
-def load(extra=()):
+def load(extra=(),female=False):
     V=[];F={};g=None
     for l in open(MH+'/3dobjs/base.obj'):
         p=l.split()
@@ -12,6 +12,7 @@ def load(extra=()):
         elif p[0]=='f':F.setdefault(g,[]).append([int(a.split('/')[0])-1 for a in p[1:]])
     V=np.array(V)
     T=[('macrodetails/caucasian-male-young',1),('macrodetails/universal-male-young-averagemuscle-averageweight',1)]+list(extra)
+    if female:T=[('macrodetails/caucasian-female-young',.68),('macrodetails/caucasian-female-old',.32),('macrodetails/universal-female-young-averagemuscle-averageweight',1)]+list(extra)
     for n,w in T:
         for l in open(f'{MH}/targets/{n}.target'):
             if l[0] in '#\n':continue
@@ -63,12 +64,54 @@ def skinmat(col=(.56,.33,.235)):
     m=mat('skin',col,.46);nt=m.node_tree;p=nt.nodes['Principled BSDF'];p.inputs['Subsurface Weight'].default_value=.22;p.inputs['Subsurface Radius'].default_value=(1,.32,.16);p.inputs['Subsurface Scale'].default_value=.006;p.inputs['Specular IOR Level'].default_value=.5;p.inputs['Coat Weight'].default_value=.12;p.inputs['Coat Roughness'].default_value=.28
     co=nt.nodes.new('ShaderNodeTexCoord');a=nt.nodes.new('ShaderNodeTexNoise');a.inputs['Scale'].default_value=26;a.inputs['Detail'].default_value=5;r=nt.nodes.new('ShaderNodeValToRGB');r.color_ramp.elements[0].position=.36;r.color_ramp.elements[0].color=(col[0]*.82,col[1]*.68,col[2]*.64,1);r.color_ramp.elements[1].position=.66;r.color_ramp.elements[1].color=(*[min(1,c*1.1) for c in col],1);nt.links.new(co.outputs['Object'],a.inputs['Vector']);nt.links.new(a.outputs[0],r.inputs[0]);nt.links.new(r.outputs[0],p.inputs['Base Color'])
     b1=nt.nodes.new('ShaderNodeTexVoronoi');b1.inputs['Scale'].default_value=620;b2=nt.nodes.new('ShaderNodeBump');b2.inputs['Strength'].default_value=.16;b2.inputs['Distance'].default_value=.0006;nt.links.new(co.outputs['Object'],b1.inputs['Vector']);nt.links.new(b1.outputs[0],b2.inputs['Height']);nt.links.new(b2.outputs[0],p.inputs['Normal']);return m
+def liptint(body,ix,m,col,n):
+    w=np.zeros(n)
+    for t in('mouth-lowerlip-volume-incr','mouth-upperlip-volume-incr'):
+        for l in open(f'{MH}/targets/mouth/{t}.target'):
+            if l[0] in '#\n':continue
+            a=l.split();w[int(a[0])]=max(w[int(a[0])],np.linalg.norm([float(x) for x in a[1:4]]))
+    w=np.clip(w/w.max()*1.9-.12,0,1)[ix];at=body.data.attributes.new('lip','FLOAT','POINT');at.data.foreach_set('value',w.astype(np.float32))
+    nt=m.node_tree;p=nt.nodes['Principled BSDF'];src=p.inputs['Base Color'].links[0].from_socket;a=nt.nodes.new('ShaderNodeAttribute');a.attribute_name='lip';x=nt.nodes.new('ShaderNodeMix');x.data_type='RGBA';x.inputs[7].default_value=(*col,1);nt.links.new(a.outputs['Fac'],x.inputs[0]);nt.links.new(src,x.inputs[6]);nt.links.new(x.outputs[2],p.inputs['Base Color'])
+def curves(P,rad,mat_,name,tip=.3):
+    n,seg=P.shape[:2];h=D.hair_curves.new(name);h.add_curves([seg]*n);h.attributes['position'].data.foreach_set('vector',P.reshape(-1).astype(np.float32));a=h.attributes.get('radius') or h.attributes.new('radius','FLOAT','POINT');a.data.foreach_set('value',(rad*np.tile(np.linspace(1,tip,seg),n)).astype(np.float32));h.materials.append(mat_);o=D.objects.new(name,h);bpy.context.collection.objects.link(o);return o
+def bunhair(h,hc,ey_,ez,toW,hm):
+    # every strand is combed over the skull into a bun at the back
+    from scipy.spatial import cKDTree
+    r=np.random.default_rng(31);d=h-hc;R0=np.linalg.norm(d,axis=1);d0=d/R0[:,None];kd=cKDTree(d0);b=np.array([0,-1.,-.12]);b/=np.linalg.norm(b);n=len(h);S=22;nrm=lambda q:q/np.maximum(np.linalg.norm(q,axis=-1,keepdims=True),1e-9)
+    # parted a little off centre: the front falls to the sides, over the top of the ear, then back
+    sg=np.where(h[:,0]>.009+.0012*np.sin(h[:,1]*90)+r.normal(size=n)*.0013,1.,-1.);front=np.clip((d0[:,1]+.45)/.95,0,1)*np.clip((d0[:,2]+.25)/.5,0,1);lock=np.sin(d0[:,1]*31+2*np.sin(d0[:,2]*11))*.5+.5*np.sin(d0[:,1]*67-d0[:,2]*29);W=nrm(np.stack([sg*.95,-.02+.10*lock-.25*(1-d0[:,2]),-.16+.045*r.normal(size=n)+.30*np.clip(.35-d0[:,1],0,1)],1));mid=nrm(d0+b+np.stack([sg*.25,0*sg,0*sg],1));w=nrm(front[:,None]*W+(1-front)[:,None]*mid);tb=nrm(b+r.normal(size=(n,3))*.055);lay_=r.random(n)**1.5;P=np.zeros((n,S,3))
+    for k in range(S):
+        u=k/(S-1);q=nrm((1-u)**2*d0+1.7*u*(1-u)*w+u*u*tb);di,ii=kd.query(q,k=12);rr=R0[ii].mean(1);lift=min(1,k/4.)*(.002+.0075*lay_+.0022*lock)+.0025*front*np.sin(np.pi*min(1,u*1.3))*(k>0);P[:,k]=hc+q*((rr if k else R0)+lift)[:,None]
+    curves(toW(P.reshape(-1,3)).reshape(P.shape),.00008,hm,'hair',.8)
+    di,ii=kd.query(b,k=20);c=hc+b*(R0[ii].mean()+.018);e1=np.array([1.,0,0]);e2=np.cross(b,e1);m=15000;S=26;P=np.zeros((m,S,3));a0=r.random(m)*6.28;ph=r.random(m)*6.28;mi=.0185*np.sqrt(r.random(m)*.45+.55);le=1.8+2.2*r.random(m);tw=.8+.5*r.random(m)
+    for k in range(S):
+        u=k/(S-1);a=a0+le*u;f=ph+tw*u*2.2+.25*np.sin(a*3);rad=.0205+mi*np.cos(f);P[:,k]=c+(np.cos(a)*rad)[:,None]*e1+(np.sin(a)*rad)[:,None]*e2+(mi*1.05*np.sin(f)+.002*np.sin(a*5+ph))[:,None]*b
+    curves(toW(P.reshape(-1,3)).reshape(P.shape),.00009,hm,'bun',.8)
+    # loose strands at the temples and a little fuzz
+    y=h[:,1]-ey_;z=h[:,2]-ez;t=np.where((np.abs(h[:,0])>.056)&(y>-.062)&(y<-.028)&(z<.055)&(z>.0))[0];t=t[r.permutation(len(t))[:150]] if len(t) else t
+    if len(t):
+        S=16;P=np.zeros((len(t),S,3));P[:,0]=h[t];sx=np.sign(h[t,0]);L=.060+.045*r.random(len(t));g=r.integers(0,4,len(t))
+        for k in range(1,S):
+            u=k/(S-1);s_=np.stack([sx*(.55*(1-u)**2-.10*u+.10*np.sin(u*5+g)),.42*(1-u)-.10+.14*np.sin(u*4+g*1.7),-1.*np.ones(len(t))],1)+r.normal(size=(len(t),3))*.05;s_/=np.linalg.norm(s_,axis=1,keepdims=True);P[:,k]=P[:,k-1]+s_*(L/(S-1))[:,None]
+        curves(toW(P.reshape(-1,3)).reshape(P.shape),.00007,hm,'wisps',.3)
+def lashes(P,F,hm):
+    r=np.random.default_rng(8)
+    for s in 'lr':
+        c=P[sorted({i for f in F[f'helper-{s}-eye'] for i in f})].mean(0)
+        for nm,L,den in(('2',.80,8),('1',.30,2)):
+            C=[]
+            for f in F[f'helper-{s}-eyelashes-{nm}']:
+                q=P[f];o=np.argsort(np.linalg.norm(q-c,axis=1));ro,ti=q[o[:2]],q[o[2:]]
+                if (ro[1]-ro[0])@(ti[1]-ti[0])<0:ti=ti[::-1]
+                if np.linalg.norm(ti.mean(0)-c)-np.linalg.norm(ro.mean(0)-c)<.0008:continue
+                for _ in range(den):u=r.random();a=ro[0]*(1-u)+ro[1]*u;b=ti[0]*(1-u)+ti[1]*u;b=a+(b-a)*L*(.75+.35*r.random())+r.normal(size=3)*.0004;C.append([a+(b-a)*k/5+np.array([0,0,(.0011 if nm=='2' else -.0004)*(k/5)**2]) for k in range(6)])
+            if C:curves(np.array(C),.00009,hm,'lash'+s+nm,.2)
 def fabric(col,name='fab'):
     m=mat(name,col,.93,sheen=.35);nt=m.node_tree;p=nt.nodes['Principled BSDF'];p.inputs['Sheen Roughness'].default_value=.5;co=nt.nodes.new('ShaderNodeTexCoord');w=nt.nodes.new('ShaderNodeTexNoise');w.inputs['Scale'].default_value=1500;w.inputs['Detail'].default_value=2;n=nt.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=300;mx=nt.nodes.new('ShaderNodeValToRGB');mx.color_ramp.elements[0].position=.3;mx.color_ramp.elements[0].color=(*[c*.72 for c in col],1);mx.color_ramp.elements[1].position=.7;mx.color_ramp.elements[1].color=(*[c*1.25 for c in col],1);b=nt.nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=.35;b.inputs['Distance'].default_value=.0012
     for x in(w,n):nt.links.new(co.outputs['Object'],x.inputs['Vector'])
     nt.links.new(n.outputs[0],mx.inputs[0]);nt.links.new(mx.outputs[0],p.inputs['Base Color']);nt.links.new(w.outputs[0],b.inputs['Height']);nt.links.new(b.outputs[0],p.inputs['Normal']);return m
-def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.6,1.14),lean=6,hood=(.05,.056,.068),hair=(.022,.013,.008),skin=(.50,.262,.165),targets=(),beard=True,cloth=True,phones_=True,phm=None,led=None,cache=None,hooded=True,specs=None):
-    V,F=load(targets);R=Rig(V);hip=(R.p('upperleg01.L')+R.p('upperleg01.R'))/2;R.move(np.array(seat)+np.array([0,0,.085])-hip)
+def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.6,1.14),lean=6,hood=(.05,.056,.068),hair=(.022,.013,.008),skin=(.50,.262,.165),targets=(),beard=True,cloth=True,phones_=True,phm=None,led=None,cache=None,hooded=True,specs=None,female=False,updo=False,lips=None,gold=None):
+    V,F=load(targets,female);R=Rig(V);hip=(R.p('upperleg01.L')+R.p('upperleg01.R'))/2;R.move(np.array(seat)+np.array([0,0,.085])-hip)
     X=(1,0,0)
     for s in 'LR':R.rot(f'upperleg01.{s}',axis((0,0,1),(7 if s=='L' else -7))@axis(X,86));R.rot(f'lowerleg01.{s}',axis(X,-84))
     for b,d in(('spine05',-lean*.35),('spine04',-lean*.35),('spine03',-lean*.5),('spine02',-lean*.55),('spine01',-lean*.3)):R.rot(b,axis(X,d))
@@ -81,7 +124,7 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
         for k in(2,3,4,5):
             for j,g in((1,-9),(2,-27),(3,-15)):R.rot(f'finger{k}-{j}.{s}',axis(X,g+rr.uniform(-6,6)+(9 if (k,s) in((2,'R'),(4,'L')) and j==1 else 0)))
         R.rot(f'finger1-2.{s}',axis((0,0,1),sg*14))
-    P=R.skin();sk=skinmat(skin);bodyF=[f for f in F['body']];N=normals(P,bodyF);body,ix=mesh(P,bodyF,'body',sk,2)
+    P=R.skin();sk=skinmat(skin);bodyF=[f for f in F['body']];bix=np.array(sorted({i for f in F['body'] for i in f}));N=normals(P,bodyF);body,ix=mesh(P,bodyF,'body',sk,2);lips and liptint(body,ix,sk,lips,len(V))
     hd=R.M['head'];H=lambda q:(np.linalg.inv(hd)@np.c_[q,np.ones(len(q))].T).T[:,:3]    # back to the unposed head
     top=V[[i for f in F['body'] for i in f]][:,2].max();rest=V
     # eyes
@@ -105,13 +148,23 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
         r=np.random.default_rng(seed);t=tri[r.choice(len(tri),n,p=A/A.sum())];u=np.sqrt(r.random(n));v=r.random(n);w=np.stack([1-u,u*(1-v),u*v],1)[...,None];q=(P[t]*w).sum(1);nn=(N[t]*w).sum(1);nn/=np.linalg.norm(nn,axis=1,keepdims=True);h=(rest[t]*w).sum(1);m=ok(h,r);return q[m],nn[m],h[m]
     ey=rest[sorted({i for f in F['helper-l-eye'] for i in f})].mean(0);ez,ey_=ey[2],ey[1];hc=np.array([0,ey_-.085,ez+.03])
     def scalp(h,r):
-        y=h[:,1]-ey_;z=h[:,2]-ez;x=np.abs(h[:,0]);line=np.where(y>-.03,.066-.35*x+.012*np.cos(h[:,0]*60),np.where(y>-.075,.066-(-.03-y)*1.05,.018-(-.075-y)*1.5));ear=(np.abs(y+.092)<.026)&(z<.022)&(z>-.06)&(x>.066);return (z>np.maximum(line,-.075)+r.normal(size=len(h))*.0035)&~ear
+        y=h[:,1]-ey_;z=h[:,2]-ez;x=np.abs(h[:,0])
+        if updo:
+            line=np.interp(-y,[-.05,.010,.030,.050,.064,.078,.110,.120,.150],[.064,.062,.050,.028,.006,.022,.020,-.030,-.066])+.004*np.cos(x*70)-.004+.0015*np.sin(x*400);ear=(np.abs(y+.092)<.024)&(z<.020)&(z>-.06)&(x>.066);return (z>line-np.abs(r.normal(size=len(h)))*.0035*(r.random(len(h))<.5))&~ear
+        line=np.where(y>-.03,.066-.35*x+.012*np.cos(h[:,0]*60),np.where(y>-.075,.066-(-.03-y)*1.05,.018-(-.075-y)*1.5));ear=(np.abs(y+.092)<.026)&(z<.022)&(z>-.06)&(x>.066);return (z>np.maximum(line,-.075)+r.normal(size=len(h))*.0035)&~ear
     q,nn,h=scatter(420000,scalp,5);z=h[:,2]-ez;y=h[:,1]-ey_;up=np.clip((z-.045)/.06,0,1);L=.012+.027*up**1.2+.007*np.random.default_rng(2).random(len(q));Hm=hd[:3,:3]
     fl=np.stack([np.sign(h[:,0])*.25*(1-up)+.35*up,.55*up-.25*(1-up)-.2,-.9*(1-up)+.15*up],1);cl=np.sin(h[:,0]*95+3*np.sin(h[:,1]*70))*.35;fl[:,0]+=cl*up;fl[:,1]+=np.cos(h[:,1]*88+h[:,0]*50)*.3*up;fl=fl@Hm.T
-    hm=hairmat(hair);strands(q,nn,fl,L,7,.00008,hm,'hair',jit=.8,curl=.12)
+    hm=hairmat(hair)
+    if updo:
+        bunhair(h,hc,ey_,ez,lambda q:(hd@np.c_[q,np.ones(len(q))].T).T[:,:3],hm);lashes(P,F,mat('lash',(.006,.004,.003),.6))
+    else:strands(q,nn,fl,L,7,.00008,hm,'hair',jit=.8,curl=.12)
+    if gold:      # small hoops
+        for sx in(-1,1):
+            e=rest[bix];k=e[np.argmin(np.linalg.norm(e-np.array([sx*.075,ey_-.080,ez-.040]),axis=1))];a=(hd@np.append(k,1))[:3];tube([tuple(a+np.array([sx*.0018,.0072*math.sin(t),-.0062-.0072*math.cos(t+math.pi)])) for t in np.linspace(0,2*math.pi,33)],.00085,gold)
     def brow(h,r):
-        x=np.abs(h[:,0]);y=h[:,1]-ey_;z=h[:,2]-ez;c=.0195+.006*np.sin((x-.012)/.045*2.6);return (x>.012)&(x<.052)&(np.abs(z-c)<.0042*np.clip((.058-x)/.03,.3,1))&(y>-.03)
-    q,nn,h=scatter(240000,brow,6);fl=np.stack([np.sign(h[:,0]),0*z[:1].repeat(len(h)),.35+0*h[:,0]],1)@Hm.T;strands(q,nn,fl,np.full(len(q),.0075),4,.00009,hm,'brow',jit=.8)
+        # soft edges
+        x=np.abs(h[:,0]);y=h[:,1]-ey_;z=h[:,2]-ez;c=.0195+(.0042 if updo else .006)*np.sin((x-.012)/.045*2.6);return (x>.012)&(x<.052)&(np.abs(z-c)<(.0030 if updo else .0042)*np.clip((.058-x)/.03,.3,1))&(y>-.03)
+    q,nn,h=scatter(240000,brow,6);fl=np.stack([np.sign(h[:,0]),0*z[:1].repeat(len(h)),.35+0*h[:,0]],1)@Hm.T;strands(q,nn,fl,np.full(len(q),.0060 if updo else .0075),4,.00007 if updo else .00009,mat('brow',(.030,.014,.008),.6) if updo else hm,'brow',jit=.35 if updo else .8)
     if beard:
         def bd(h,r):
             x=np.abs(h[:,0]);y=h[:,1]-ey_;z=h[:,2]-ez;lip=(np.abs(z+.066)<.011)&(x<.026)&(y>-.01);jaw=(z<-.056+.35*np.clip(-.02-y,0,.09))&(z>-.128)&(y>-.095);mo=(z<-.046)&(z>-.058)&(x<.03);return (jaw|mo)&~lip&(r.random(len(h))<.85)
@@ -121,7 +174,7 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
     nk=R.p('neck01');tg=F['helper-tights'];TN=normals(P,tg);wr={s:(R.p(f'lowerarm02.{s}',True),R.p(f'lowerarm01.{s}')) for s in 'LR'};rh=R.h;hipz=rh['upperleg01.L'][2]
     def keep(i):
         v=rest[i];return v[2]>hipz-.03 and v[2]<rh['neck01'][2]+.028 and (abs(v[0])<abs(rh['lowerarm02.L'][0])*.0+abs(R.t['lowerarm02.L'][0])-.004)
-    gf=[f for f in tg if all(keep(i) for i in f)];off=.017;Q=P+TN*off;gm,gi=mesh(Q,gf,'hoodie',fb)
+    gf=[f for f in tg if all(keep(i) for i in f)];off=.011 if female else .017;Q=P+TN*off;gm,gi=mesh(Q,gf,'hoodie',fb)
     gx=rest[gi];pin=gm.vertex_groups.new(name='pin');wl=abs(R.t['lowerarm02.L'][0])
     for k,v in enumerate(gx):
         a=max(1 if v[2]>rh['neck01'][2]-.0 and abs(v[0])<.09 else 0,1 if abs(v[0])>wl-.028 else 0,1 if v[2]<hipz-.005 else 0)
@@ -130,7 +183,7 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
     if cf and os.path.exists(cf):
         z=np.load(cf);me=D.meshes.new('hoodie');me.from_pydata(z['v'].tolist(),[],z['f'].tolist());me.update();gm.data=me;me.materials.append(fb)
     elif cloth:
-        s=gm.modifiers.new('sub','SUBSURF');s.levels=s.render_levels=2;c=gm.modifiers.new('cloth','CLOTH');cs=c.settings;cs.quality=5;cs.mass=.5;cs.tension_stiffness=20;cs.compression_stiffness=12;cs.shear_stiffness=7;cs.bending_stiffness=6;cs.vertex_group_mass='pin';cs.pin_stiffness=1;cs.shrink_min=-.075;cs.air_damping=3;c.collision_settings.use_collision=True;c.collision_settings.distance_min=.004;c.collision_settings.use_self_collision=False;c.collision_settings.self_distance_min=.004;c.collision_settings.collision_quality=3
+        s=gm.modifiers.new('sub','SUBSURF');s.levels=s.render_levels=2;c=gm.modifiers.new('cloth','CLOTH');cs=c.settings;cs.quality=5;cs.mass=.5;cs.tension_stiffness=20;cs.compression_stiffness=12;cs.shear_stiffness=7;cs.bending_stiffness=6;cs.vertex_group_mass='pin';cs.pin_stiffness=1;cs.shrink_min=-.05 if female else -.075;cs.air_damping=3;c.collision_settings.use_collision=True;c.collision_settings.distance_min=.004;c.collision_settings.use_self_collision=False;c.collision_settings.self_distance_min=.004;c.collision_settings.collision_quality=3
         co=body.modifiers.new('col','COLLISION');body.collision.thickness_outer=.006;sc=bpy.context.scene;c.point_cache.frame_start=1;c.point_cache.frame_end=26
         for i in range(1,27):sc.frame_set(i);bpy.context.view_layer.update()
         dg=bpy.context.evaluated_depsgraph_get();me=D.meshes.new_from_object(gm.evaluated_get(dg));gm.modifiers.clear();gm.data=me;body.modifiers.remove(co)

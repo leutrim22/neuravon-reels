@@ -48,9 +48,16 @@ Read the script aloud in your head: would a friend keep listening? If not, rewri
 - Scan repo build offline: Google Fonts is blocked, so copy the repo and load Geist with next/font/local. A single critical finding scores 65.
 - Buffer upload from a scheduled run (24 Dec): `upload_client_file` was refused and uploads.buffer.com is blocked. What worked: push the video to this (public) repo first, then Buffer `upload_asset` with the raw.githubusercontent.com link.
 
+- Lessons from film 03 (25 Dec): `person(..., female=True, updo=True, lips=colour, gold=material)` gives a woman with parted hair in a bun, lashes and hoops. Cache name `shop`; the shape targets that suit her are `SHAPE` in ep03_set.py. Aim her look at eye height: looking down reads sinister in a wide shot.
+- People need to blink. `ep03_set.py <plate> sface lit proud_blink` (and `_blinkhalf`) renders only the eye area in about a minute; `blink()` in ep03.py cuts between real lid positions. Never cross-fade eyelids, it looks ghostly.
+- Phone chats: frame the phone tight with its top edge fixed (`phoneshot`), messages in the upper half, empty dark glass under the subtitles. No input bar.
+- One camera with two light states (lights on / off) gives a strong ending for one extra plate.
+- Keep the clock on the phone and the date on the scan screens in the same order of events.
+
 ## Plates in the library
 v_phone (night, phone on desk), v_phoned (same, dawn), v_face (three-quarter face, warm lamp behind), v_back (wide from behind, night), v_dawn (same, sunrise), v_side1 (over the shoulder, score 4, red), v_side2 (same, score 100, lime), v_hands (typing).
 Film 02, grey morning: w_phone (phone on a stand, clock 7:00), w_phonew (same, warm), w_bed1 / w_bed2 / w_bed3 (man in bed: eyes closed / open / smiling asleep, warm), w_side (hands on a laptop, kitchen), w_kface (face with glasses, kitchen). Built by `ep02_set.py`.
+Film 03, shoe shop at closing time, wet street outside: s_phone (phone on a brass stand, lamps on), s_phoned (same, lights off), s_wide (shopkeeper behind the counter, wall of shoes), s_face / s_cold (her face proud / worried, with ...b shut and ...h half-shut eyes), s_side (her hands on the laptop). Built by `ep03_set.py`. Chatbot scan screens: `ui/b_scan_*`, made with `ui/mock_bot.py` and `ui/shoot_bot.py`.
 `phone([(time, mine?, text)...], clock, t)` draws the live chat; `glass(plate, picture, brightness)` lays any 760x1644 picture onto the phone.
 Fresh product screens: build the neuravon-scan repo with NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:5999, run `ui/mock_supabase.py` beside it and `ui/shoot.py`.
 Long renders: start them with `setsid nohup ... &` and poll in calls under 10 minutes. Never run two renders at once.
