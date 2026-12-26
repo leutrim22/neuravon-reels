@@ -110,13 +110,26 @@ def fabric(col,name='fab'):
     m=mat(name,col,.93,sheen=.35);nt=m.node_tree;p=nt.nodes['Principled BSDF'];p.inputs['Sheen Roughness'].default_value=.5;co=nt.nodes.new('ShaderNodeTexCoord');w=nt.nodes.new('ShaderNodeTexNoise');w.inputs['Scale'].default_value=1500;w.inputs['Detail'].default_value=2;n=nt.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=300;mx=nt.nodes.new('ShaderNodeValToRGB');mx.color_ramp.elements[0].position=.3;mx.color_ramp.elements[0].color=(*[c*.72 for c in col],1);mx.color_ramp.elements[1].position=.7;mx.color_ramp.elements[1].color=(*[c*1.25 for c in col],1);b=nt.nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=.35;b.inputs['Distance'].default_value=.0012
     for x in(w,n):nt.links.new(co.outputs['Object'],x.inputs['Vector'])
     nt.links.new(n.outputs[0],mx.inputs[0]);nt.links.new(mx.outputs[0],p.inputs['Base Color']);nt.links.new(w.outputs[0],b.inputs['Height']);nt.links.new(b.outputs[0],p.inputs['Normal']);return m
-def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.6,1.14),lean=6,hood=(.05,.056,.068),hair=(.022,.013,.008),skin=(.50,.262,.165),targets=(),beard=True,cloth=True,phones_=True,phm=None,led=None,cache=None,hooded=True,specs=None,female=False,updo=False,lips=None,gold=None):
+GRIP=dict(wx=.070,wu=-.134,wn=-.047,fu=.85,fx=.52,fn=-.02,roll=.12,c1=0,c2=5,c3=4,tx=.040,tu=-.050)
+def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.6,1.14),lean=6,hood=(.05,.056,.068),hair=(.022,.013,.008),skin=(.50,.262,.165),targets=(),beard=True,cloth=True,phones_=True,phm=None,led=None,cache=None,hooded=True,specs=None,female=False,updo=False,lips=None,gold=None,grip=None,beanie=None):
     V,F=load(targets,female);R=Rig(V);hip=(R.p('upperleg01.L')+R.p('upperleg01.R'))/2;R.move(np.array(seat)+np.array([0,0,.085])-hip)
     X=(1,0,0)
     for s in 'LR':R.rot(f'upperleg01.{s}',axis((0,0,1),(7 if s=='L' else -7))@axis(X,86));R.rot(f'lowerleg01.{s}',axis(X,-84))
     for b,d in(('spine05',-lean*.35),('spine04',-lean*.35),('spine03',-lean*.5),('spine02',-lean*.55),('spine01',-lean*.3)):R.rot(b,axis(X,d))
     R.rot('neck01',axis(X,-7));R.rot('neck02',axis(X,-3))
     e=R.p('head')+np.array([0,.09,.06]);d=np.array(look)-e;R.rot('head',axis((0,0,1),math.degrees(math.atan2(-d[0],d[1]))));f=math.degrees(math.atan2(d[2],math.hypot(d[0],d[1])));tilt=lean*2.05+10+f;R.rot('head',axis(X,tilt*.9))
+    if grip:      # both hands round a phone: grip=(centre, up, normal towards the face)
+        C,gu,gn=[np.array(q,float) for q in grip];gu/=np.linalg.norm(gu);gn/=np.linalg.norm(gn);gx_=np.cross(gu,gn);nrm=lambda v:v/np.linalg.norm(v)
+        for s in 'LR':
+            sg=-1 if s=='L' else 1;R.rot(f'clavicle.{s}',axis((0,0,1),-sg*4));S=R.p(f'upperarm01.{s}');wr_=C+gx_*sg*GRIP['wx']+gu*GRIP['wu']+gn*GRIP['wn'];R.ik(f'upperarm01.{s}',f'lowerarm01.{s}',f'wrist.{s}',wr_,S+np.array([sg*.22,-.05,-.5]))
+            f_=nrm(gu*GRIP['fu']-gx_*sg*GRIP['fx']+gn*GRIP['fn']);R.rot(f'wrist.{s}',between(R.p(f'finger3-1.{s}')-R.p(f'wrist.{s}'),f_));a=R.p(f'finger2-1.{s}')-R.p(f'finger5-1.{s}');a=a-(a@f_)*f_;w2=gx_*sg+gn*GRIP['roll'];w2=w2-(w2@f_)*f_;ph_=math.degrees(math.atan2(np.cross(a,w2)@f_,a@w2))      # the forearm shares the twist
+            for b_ in('lowerarm01','lowerarm02'):fa=nrm(R.p(f'wrist.{s}')-R.p(f'lowerarm01.{s}'));R.rot(f'{b_}.{s}',axis(fa,ph_*.36))
+            R.rot(f'wrist.{s}',between(R.p(f'finger3-1.{s}')-R.p(f'wrist.{s}'),f_));a=R.p(f'finger2-1.{s}')-R.p(f'finger5-1.{s}');a=a-(a@f_)*f_;R.rot(f'wrist.{s}',between(a,w2));w2=nrm(w2);palm=np.cross(f_,w2)*(1 if s=='L' else -1);cx_=np.cross(f_,palm)
+            for k in(2,3,4,5):
+                b_=nrm(R.p(f'finger{k}-2.{s}')-R.p(f'finger{k}-1.{s}'));R.rot(f'finger{k}-1.{s}',between(b_,nrm(b_*.35+f_*.65+w2*(3.2-k)*.05)))      # fingers side by side
+                for j,g in((1,GRIP['c1']),(2,GRIP['c2']),(3,GRIP['c3'])):R.rot(f'finger{k}-{j}.{s}',axis(cx_,g+(k-3)*2.5))
+            j3=C+gx_*sg*GRIP['tx']+gu*GRIP['tu']+gn*.020;tip=C+gx_*sg*(GRIP['tx']-.022)+gu*(GRIP['tu']+.020)+gn*.0125;R.ik(f'finger1-1.{s}',f'finger1-2.{s}',f'finger1-3.{s}',j3,C+gx_*sg*.14+gn*.05-gu*.03);R.rot(f'finger1-3.{s}',between(R.p(f'finger1-3.{s}',True)-R.p(f'finger1-3.{s}'),tip-R.p(f'finger1-3.{s}')))
+        hands=()
     for s,h in zip('LR',hands):
         sg=-1 if s=='L' else 1;R.rot(f'clavicle.{s}',axis((0,0,1),-sg*7)@axis((0,1,0),sg*5));S=R.p(f'upperarm01.{s}');R.ik(f'upperarm01.{s}',f'lowerarm01.{s}',f'wrist.{s}',h,S+np.array([sg*.30,-.02,-.5]))
         w=R.p(f'wrist.{s}');m=R.p(f'finger3-1.{s}');R.rot(f'wrist.{s}',between(m-w,np.array([-sg*.10,1,-.07])));a=R.p(f'finger2-1.{s}')-R.p(f'finger5-1.{s}');fw=R.p(f'finger3-1.{s}')-R.p(f'wrist.{s}');fw/=np.linalg.norm(fw);a=a-(a@fw)*fw;w2=np.array([-sg,0,.10]);w2=w2-(w2@fw)*fw;R.rot(f'wrist.{s}',between(a,w2))
@@ -155,9 +168,24 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
     q,nn,h=scatter(420000,scalp,5);z=h[:,2]-ez;y=h[:,1]-ey_;up=np.clip((z-.045)/.06,0,1);L=.012+.027*up**1.2+.007*np.random.default_rng(2).random(len(q));Hm=hd[:3,:3]
     fl=np.stack([np.sign(h[:,0])*.25*(1-up)+.35*up,.55*up-.25*(1-up)-.2,-.9*(1-up)+.15*up],1);cl=np.sin(h[:,0]*95+3*np.sin(h[:,1]*70))*.35;fl[:,0]+=cl*up;fl[:,1]+=np.cos(h[:,1]*88+h[:,0]*50)*.3*up;fl=fl@Hm.T
     hm=hairmat(hair)
+    if beanie:
+        bl=lambda y_:.050+y_*.30      # brim height over the eyes, falling to the back of the head
+        kp=z<bl(y)+.004;q,nn,fl,L=q[kp],nn[kp],fl[kp],L[kp]*.55
+        from scipy.spatial import cKDTree
+        hv=rest[sorted(hw&set(bix.tolist()))];hv=hv[(hv[:,2]>ez-.05)&(np.abs(hv[:,0])<.0775)];dv=hv-hc;rv=np.linalg.norm(dv,axis=1);kd=cKDTree(dv/rv[:,None]);NA,NV=360,56;G=np.zeros((NV,NA,3));az=np.linspace(0,2*math.pi,NA,endpoint=False);tv=np.linspace(0,1,NV);rr0=np.zeros((NV,NA))
+        for i_ in range(NA):
+            cs,sn=math.cos(az[i_]),math.sin(az[i_]);e0=0.
+            for _ in range(12):
+                d_=np.array([cs*math.cos(e0),sn*math.cos(e0),math.sin(e0)]);rh_=rv[kd.query(d_,k=6)[1]].mean();pz_=hc+d_*rh_;e0+=(ez+bl(pz_[1]-ey_)-pz_[2])/rh_*.7
+            e_=e0+(math.pi/2-e0)*tv;G[:,i_]=np.stack([cs*np.cos(e_),sn*np.cos(e_),np.sin(e_)],1)
+        rr0=rv[kd.query(G.reshape(-1,3),k=9)[1]].mean(1).reshape(NV,NA)
+        for _ in range(5):rr0=(np.roll(rr0,3,1)+np.roll(rr0,-3,1)+rr0*2)/4
+        cuff=np.clip((.30-tv)/.03,0,1)*np.clip(tv/.02,0.4,1);rib=np.cos(az*64);top_=np.clip((tv-.3)/.7,0,1)
+        off_=.0065+.0065*cuff[:,None]+(.0016*cuff+.0011*(1-cuff)*np.clip((1-tv)*3,0,1))[:,None]*rib[None]+(.020*np.sin(top_*math.pi*.5)**1.6)[:,None]+.0035*np.sin(az*3+1)[None]*np.sin(top_*math.pi)[:,None]
+        W_=hc+G*(rr0+off_)[...,None];W_[...,1]-=.012*top_[:,None]**1.5;W_=(hd@np.c_[W_.reshape(-1,3),np.ones(NV*NA)].T).T[:,:3];fs=[(i_*NA+j,i_*NA+(j+1)%NA,(i_+1)*NA+(j+1)%NA,(i_+1)*NA+j) for i_ in range(NV-1) for j in range(NA)];me=D.meshes.new('beanie');me.from_pydata(W_.tolist(),[],fs);me.update();me.polygons.foreach_set('use_smooth',[True]*len(fs));o=add(me,'beanie',fabric(beanie,'knit'));so=o.modifiers.new('so','SOLIDIFY');so.thickness=.006;so.offset=-1
     if updo:
         bunhair(h,hc,ey_,ez,lambda q:(hd@np.c_[q,np.ones(len(q))].T).T[:,:3],hm);lashes(P,F,mat('lash',(.006,.004,.003),.6))
-    else:strands(q,nn,fl,L,7,.00008,hm,'hair',jit=.8,curl=.12)
+    else:len(q) and strands(q,nn,fl,L,7,.00008,hm,'hair',jit=.8,curl=.12)
     if gold:      # small hoops
         for sx in(-1,1):
             e=rest[bix];k=e[np.argmin(np.linalg.norm(e-np.array([sx*.075,ey_-.080,ez-.040]),axis=1))];a=(hd@np.append(k,1))[:3];tube([tuple(a+np.array([sx*.0018,.0072*math.sin(t),-.0062-.0072*math.cos(t+math.pi)])) for t in np.linspace(0,2*math.pi,33)],.00085,gold)
@@ -173,7 +201,7 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
     # hoodie: the body-suit helper, blown out a little, then dropped as real cloth
     nk=R.p('neck01');tg=F['helper-tights'];TN=normals(P,tg);wr={s:(R.p(f'lowerarm02.{s}',True),R.p(f'lowerarm01.{s}')) for s in 'LR'};rh=R.h;hipz=rh['upperleg01.L'][2]
     def keep(i):
-        v=rest[i];return v[2]>hipz-.03 and v[2]<rh['neck01'][2]+.028 and (abs(v[0])<abs(rh['lowerarm02.L'][0])*.0+abs(R.t['lowerarm02.L'][0])-.004)
+        v=rest[i];return v[2]>hipz-.03 and v[2]<rh['neck01'][2]+(.004 if grip else .028) and (abs(v[0])<abs(rh['lowerarm02.L'][0])*.0+abs(R.t['lowerarm02.L'][0])-.004)
     gf=[f for f in tg if all(keep(i) for i in f)];off=.011 if female else .017;Q=P+TN*off;gm,gi=mesh(Q,gf,'hoodie',fb)
     gx=rest[gi];pin=gm.vertex_groups.new(name='pin');wl=abs(R.t['lowerarm02.L'][0])
     for k,v in enumerate(gx):
@@ -188,6 +216,8 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
         for i in range(1,27):sc.frame_set(i);bpy.context.view_layer.update()
         dg=bpy.context.evaluated_depsgraph_get();me=D.meshes.new_from_object(gm.evaluated_get(dg));gm.modifiers.clear();gm.data=me;body.modifiers.remove(co)
         if cf:np.savez_compressed(cf,v=np.array([v.co[:] for v in me.vertices],np.float32),f=np.array([list(p.vertices) for p in me.polygons],np.int32))
+    if grip:      # no loose tongue of cloth under the chin, the hood closes the collar
+        import bmesh;bm=bmesh.new();bm.from_mesh(gm.data);c0=R.p('neck01');bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z>c0[2]-.026 and v.co.y>c0[1]-.01 and math.hypot(v.co.x-c0[0],v.co.y-c0[1])<.115],context='VERTS');bm.to_mesh(gm.data);bm.free()
     sm=gm.modifiers.new('sm','SMOOTH');sm.factor=.4;sm.iterations=2;so=gm.modifiers.new('so','SOLIDIFY');so.thickness=.004;ss_=gm.modifiers.new('s2','SUBSURF');ss_.levels=ss_.render_levels=1;gm.data.polygons.foreach_set('use_smooth',[True]*len(gm.data.polygons))
     if not gm.data.materials:gm.data.materials.append(fb)
     for s in 'LR':       # ribbed cuffs
@@ -195,7 +225,7 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
         for v in o.data.vertices:g=1+.022*math.cos(36*math.atan2(v.co.y,v.co.x));v.co.x*=g;v.co.y*=g
     # hood lying on the back and shoulders
     if hooded:
-        st=.0055;cx,cy,cz=R.p('neck01')+np.array([0,.004,.012]);X_,Y_,Z_=np.meshgrid(np.arange(-.2,.2,st),np.arange(-.24,.17,st),np.arange(-.17,.13,st),indexing='ij')
+        st=.0055;cx,cy,cz=R.p('neck01')+np.array([0,.004,.012])+(np.array([0,-.004,-.008]) if grip else 0);X_,Y_,Z_=np.meshgrid(np.arange(-.2,.2,st),np.arange(-.24,.17,st),np.arange(-.17,.13,st),indexing='ij')
         th=np.arctan2(X_,-Y_);back=.5+.5*np.cos(th);rr_=.083+.020*back;zc=.012+.022*back-.052*(1-back)**1.5;tub=.021+.017*back;rad=np.sqrt((X_/1.06)**2+(Y_+.012)**2);col=np.sqrt((rad-rr_)**2+((Z_-zc)/1.45)**2)-tub
         pz=-.045;pc=np.sqrt((X_/.118)**2+((Y_+.118+.35*(Z_-pz)*.4)/.047)**2+((Z_-pz)/.095)**2);pouch=(pc-1)*.047;k=.03;hh=np.clip(.5+.5*(pouch-col)/k,0,1);sd=pouch*(1-hh)+col*hh-k*hh*(1-hh)
         sd+=.0013*np.sin(7*th+26*Z_)*back+.0036*np.sin(52*(Z_+.5*np.abs(X_))+2.5*np.sin(22*X_))*(Y_<-.05)+.003*np.sin(38*X_+60*Z_)*back-.0065*np.exp(-((rad-rr_-.004)/.006)**2)*(Z_>zc)

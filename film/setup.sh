@@ -2,7 +2,7 @@
 # Prepares a fresh machine for a film. Takes about 5 minutes. Run from the repo: bash film/setup.sh
 set -e
 K="$(cd "$(dirname "$0")" && pwd)"; mkdir -p /home/claude/movie /home/claude/dash /home/claude/ext /home/claude/reel ~/.fonts
-cp "$K"/*.py "$K"/cloth_*.npz /home/claude/movie/; cp "$K"/ui/*.png /home/claude/dash/; cp "$K"/ui/[kb]_*.png /home/claude/movie/; cp "$K"/plates/* /home/claude/movie/ 2>/dev/null || true
+cp "$K"/*.py "$K"/cloth_*.npz /home/claude/movie/; cp "$K"/ui/*.png /home/claude/dash/; cp "$K"/ui/[ekb]_*.png /home/claude/movie/; cp "$K"/plates/* /home/claude/movie/ 2>/dev/null || true
 cd /home/claude/movie
 for s in run bad ok; do n=$([ $s = run ] && echo 0 || ([ $s = bad ] && echo 1 || echo 2)); cp "$K/ui/scan_${s}_mon.png" /home/claude/movie/scr$n.png; done
 pip install -q --break-system-packages bpy scikit-image opencv-python-headless OpenEXR kokoro-onnx soundfile scipy brotli fonttools 2>&1 | grep -iE '^error' || true
@@ -21,7 +21,7 @@ P
 fc-cache -f; python3 - <<'P'
 import cv2,glob,numpy as np,os
 os.chdir('/home/claude/movie')
-for f in glob.glob('[svw]_*.jpg'):cv2.imwrite(f[:-4]+'.png',cv2.imread(f))
+for f in glob.glob('[nsvw]_*.jpg'):cv2.imwrite(f[:-4]+'.png',cv2.imread(f))
 for f in glob.glob('zz_*.npz'):np.save(f[:-4]+'.npy',np.load(f)['z'].astype(np.float32))
 for f in glob.glob('mm_*.npz'):np.save(f[:-4]+'.npy',np.load(f)['m'])
 P

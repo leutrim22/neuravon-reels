@@ -54,10 +54,19 @@ Read the script aloud in your head: would a friend keep listening? If not, rewri
 - One camera with two light states (lights on / off) gives a strong ending for one extra plate.
 - Keep the clock on the phone and the date on the scan screens in the same order of events.
 
+- Lessons from film 04 (26 Dec): `person(..., grip=(centre, up, normal), beanie=colour, cache='bus')` puts both hands round a phone, thumbs over the glass, with a knitted hat (it hides the hair, the weakest part of a face). Keep the phone within arm's reach (about .3 m from the body) or the hand ends up in front of it.
+- `shot()` / `pshot()` in ep04.py lay a double-size screen on at output size, so phone close-ups stay sharp. Text typed on the phone plus a sound per key is a strong first second. Two subtitles sit on the empty glass there (`UPS`).
+- `passing()` (street lamps sliding by) and `sway()` make a still bus plate feel like it is moving. Yellow cloth clips fast: use `face_grade`.
+- A lit screen or advert that will be replaced: keep `refl` at .10 or it washes out.
+- Shots with a railing close to the camera tear when dz is above .05; use zoom.
+- Dark skin needs a warm fill (about 7 W) and a tiny light near the camera for the eyes.
+- Timing on 2 cores: cloth 2.5 min once, 6 to 8 min per full frame, the whole film renders in under 10 min.
+
 ## Plates in the library
 v_phone (night, phone on desk), v_phoned (same, dawn), v_face (three-quarter face, warm lamp behind), v_back (wide from behind, night), v_dawn (same, sunrise), v_side1 (over the shoulder, score 4, red), v_side2 (same, score 100, lime), v_hands (typing).
 Film 02, grey morning: w_phone (phone on a stand, clock 7:00), w_phonew (same, warm), w_bed1 / w_bed2 / w_bed3 (man in bed: eyes closed / open / smiling asleep, warm), w_side (hands on a laptop, kitchen), w_kface (face with glasses, kitchen). Built by `ep02_set.py`.
 Film 03, shoe shop at closing time, wet street outside: s_phone (phone on a brass stand, lamps on), s_phoned (same, lights off), s_wide (shopkeeper behind the counter, wall of shoes), s_face / s_cold (her face proud / worried, with ...b shut and ...h half-shut eyes), s_side (her hands on the laptop). Built by `ep03_set.py`. Chatbot scan screens: `ui/b_scan_*`, made with `ui/mock_bot.py` and `ui/shoot_bot.py`.
+Film 04, night bus in the rain: n_phone (phone in two hands, any screen), n_wide (student in a yellow hoodie and beanie, empty bus), n_cold / n_grin (his face worried / smiling, with ...b shut and ...h half-shut eyes), n_stop (over his shoulder, lit advert at a bus shelter; `lay` any 1200x1800 picture on it). Built by `ep04_set.py`. Exposed-file scan screens: `ui/e_scan_*`, made with `ui/mock_env.py` and `ui/shoot_env.py`.
 `phone([(time, mine?, text)...], clock, t)` draws the live chat; `glass(plate, picture, brightness)` lays any 760x1644 picture onto the phone.
 Fresh product screens: build the neuravon-scan repo with NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:5999, run `ui/mock_supabase.py` beside it and `ui/shoot.py`.
 Long renders: start them with `setsid nohup ... &` and poll in calls under 10 minutes. Never run two renders at once.

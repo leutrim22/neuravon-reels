@@ -1,0 +1,11 @@
+"I'm not a hacker. I'm just bored." 🚌
+
+A short film about five characters and one open door.
+
+Type /.env after some web addresses and you get a page of passwords. AI tools can put that file online by accident, and nothing on your site looks wrong. NEURAVON Scan checks your own app for it, then writes the fix you paste back into your AI tool.
+
+Hope for the kind stranger. Don't plan on one. Free check, link in bio.
+
+If you found an open door like this, would you tell them? 👇
+
+#vibecoding #websecurity #buildinpublic #indiehacker #webdev

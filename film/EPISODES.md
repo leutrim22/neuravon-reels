@@ -21,7 +21,7 @@ Every film stands alone. Use them in order; tick the box with the date when sche
   Last line: "Teach your bot to say no."
   New shots: small shop at closing time, woman character, counter with shoe boxes.
 
-- [ ] **04 "Five Characters"** (exposed .env)
+- [x] 2026-12-26 **04 "Five Characters"** (exposed .env)
   Open: close on a keyboard: / . e n v typed one key at a time. Each key lands like a footstep.
   Problem: a bored student on a night bus, phone in hand, tries it on every site he likes. "Most doors are locked. I just like to check."
   Worse: one opens. A page of passwords. He looks up: the ad on the bus stop is for that same app.
