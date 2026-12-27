@@ -30,7 +30,7 @@ Every film stands alone. Use them in order; tick the box with the date when sche
   Last line: "Hope for the kind stranger. Don't plan on one."
   New shots: night bus interior with rain on the glass, bus stop.
 
-- [ ] **05 "Ten Minutes to Six"** (hand-over to a client)
+- [x] 2026-12-27 **05 "Ten Minutes to Six"** (hand-over to a client)
   Open: wall clock 17:50, a file named final_FINAL on screen, phone ringing: Client.
   Problem: freelancer, first big project, hand-over at six. "It works. She'll love it. I just have to press send."
   Worse: thumb over Send. "But if something leaks, it leaks with my name on it."

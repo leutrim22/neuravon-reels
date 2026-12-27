@@ -62,11 +62,20 @@ Read the script aloud in your head: would a friend keep listening? If not, rewri
 - Dark skin needs a warm fill (about 7 W) and a tiny light near the camera for the eyes.
 - Timing on 2 cores: cloth 2.5 min once, 6 to 8 min per full frame, the whole film renders in under 10 min.
 
+- Lessons from film 05 (27 Dec): hard orange light through real blinds (`SUN` in ep05_set.py, a narrow sun lamp behind slats) gives a film look for free. Painted sky outside must have `visible_shadow=False` or it blocks the light. On a flat desk the bars are about 20 cm apart: move the slats to choose what gets lit.
+- `ui/h_scan_*` were taken with the clock of the story (17:52 bad, 17:58 clean). Change `created_at` in the mock and shoot again, so the date on the screen always fits. Real weights: critical 35, high 18, medium 8, low 3.
+- Render an object without its moving part (clock without hands) and draw the part live on it (`hands_on`): sharp, cheap, any time of day.
+- `asian-male-young` with the eye height targets at .55 and glasses is the most natural face so far. For a smile, look a little above the horizon; looking down with a smile reads sinister.
+- Test the edit before the big frames are ready: put the small previews in a second folder under the final names (`mtest`).
+- Aim the camera so that a phone or clock sits in the top 65% of the picture; the plate leaves no room to move it later.
+- A plate without a saved depth file (`zz_*`) now loads as a flat picture (`load` in ep01.py): fine for `shot()` and zoom, no depth move.
+
 ## Plates in the library
 v_phone (night, phone on desk), v_phoned (same, dawn), v_face (three-quarter face, warm lamp behind), v_back (wide from behind, night), v_dawn (same, sunrise), v_side1 (over the shoulder, score 4, red), v_side2 (same, score 100, lime), v_hands (typing).
 Film 02, grey morning: w_phone (phone on a stand, clock 7:00), w_phonew (same, warm), w_bed1 / w_bed2 / w_bed3 (man in bed: eyes closed / open / smiling asleep, warm), w_side (hands on a laptop, kitchen), w_kface (face with glasses, kitchen). Built by `ep02_set.py`.
 Film 03, shoe shop at closing time, wet street outside: s_phone (phone on a brass stand, lamps on), s_phoned (same, lights off), s_wide (shopkeeper behind the counter, wall of shoes), s_face / s_cold (her face proud / worried, with ...b shut and ...h half-shut eyes), s_side (her hands on the laptop). Built by `ep03_set.py`. Chatbot scan screens: `ui/b_scan_*`, made with `ui/mock_bot.py` and `ui/shoot_bot.py`.
 Film 04, night bus in the rain: n_phone (phone in two hands, any screen), n_wide (student in a yellow hoodie and beanie, empty bus), n_cold / n_grin (his face worried / smiling, with ...b shut and ...h half-shut eyes), n_stop (over his shoulder, lit advert at a bus shelter; `lay` any 1200x1800 picture on it). Built by `ep04_set.py`. Exposed-file scan screens: `ui/e_scan_*`, made with `ui/mock_env.py` and `ui/shoot_env.py`.
+Film 05, small office at dusk: o_phone (phone flat on a desk, orange light), o_wide (freelancer in a cream sweater, wall clock, blinds), o_clock (wall clock without hands), o_side (his hands on the laptop), o_cold / o_smile (his face worried / smiling, with ...b shut and ...h half-shut eyes). Built by `ep05_set.py`. Hand-over scan screens (39 to 100): `ui/h_scan_*`, made with `ui/mock_six.py` and `ui/shoot_six.py`.
 `phone([(time, mine?, text)...], clock, t)` draws the live chat; `glass(plate, picture, brightness)` lays any 760x1644 picture onto the phone.
 Fresh product screens: build the neuravon-scan repo with NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:5999, run `ui/mock_supabase.py` beside it and `ui/shoot.py`.
 Long renders: start them with `setsid nohup ... &` and poll in calls under 10 minutes. Never run two renders at once.

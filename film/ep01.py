@@ -7,7 +7,7 @@ ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(1,max(0,(x-a)/(b-a))))
 DP={'v_side2':'v_side1','v_dawn':'v_back','v_phoned':'v_phone'}
 import json
 def load(n):
-    im=cv2.imread(n+'.png');z=np.load('zz_'+DP.get(n,n)+'.npy').astype(np.float32);inv=1/np.minimum(z,150);inv=cv2.resize(cv2.dilate(inv,np.ones((7,7))),(BW//2,BH//2),interpolation=cv2.INTER_AREA);inv=cv2.GaussianBlur(inv,(0,0),1.6)
+    im=cv2.imread(n+'.png');zf='zz_'+DP.get(n,n)+'.npy';z=np.load(zf).astype(np.float32) if os.path.exists(zf) else np.full((BH,BW),2.,np.float32);inv=1/np.minimum(z,150);inv=cv2.resize(cv2.dilate(inv,np.ones((7,7))),(BW//2,BH//2),interpolation=cv2.INTER_AREA);inv=cv2.GaussianBlur(inv,(0,0),1.6)
     return im,(inv,cv2.dilate(inv,np.ones((13,13))))
 QX=(np.linspace(-W/2,W/2,W//2,dtype=np.float32)[None]).repeat(H//2,0);QY=(np.linspace(-H/2,H/2,H//2,dtype=np.float32)[:,None]).repeat(W//2,1)
 def warp(im,iv,fpx,dx=0,dy=0,dz=0,zoom=1.,breath=0,br=None,pan=0):
