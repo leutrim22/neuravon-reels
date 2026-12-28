@@ -111,7 +111,7 @@ def fabric(col,name='fab'):
     for x in(w,n):nt.links.new(co.outputs['Object'],x.inputs['Vector'])
     nt.links.new(n.outputs[0],mx.inputs[0]);nt.links.new(mx.outputs[0],p.inputs['Base Color']);nt.links.new(w.outputs[0],b.inputs['Height']);nt.links.new(b.outputs[0],p.inputs['Normal']);return m
 GRIP=dict(wx=.070,wu=-.134,wn=-.047,fu=.85,fx=.52,fn=-.02,roll=.12,c1=0,c2=5,c3=4,tx=.040,tu=-.050)
-def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.6,1.14),lean=6,hood=(.05,.056,.068),hair=(.022,.013,.008),skin=(.50,.262,.165),targets=(),beard=True,cloth=True,phones_=True,phm=None,led=None,cache=None,hooded=True,specs=None,female=False,updo=False,lips=None,gold=None,grip=None,beanie=None):
+def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.6,1.14),lean=6,hood=(.05,.056,.068),hair=(.022,.013,.008),skin=(.50,.262,.165),targets=(),beard=True,cloth=True,phones_=True,phm=None,led=None,cache=None,hooded=True,specs=None,female=False,updo=False,lips=None,gold=None,grip=None,beanie=None,point=None):
     V,F=load(targets,female);R=Rig(V);hip=(R.p('upperleg01.L')+R.p('upperleg01.R'))/2;R.move(np.array(seat)+np.array([0,0,.085])-hip)
     X=(1,0,0)
     for s in 'LR':R.rot(f'upperleg01.{s}',axis((0,0,1),(7 if s=='L' else -7))@axis(X,86));R.rot(f'lowerleg01.{s}',axis(X,-84))
@@ -130,13 +130,25 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
                 for j,g in((1,GRIP['c1']),(2,GRIP['c2']),(3,GRIP['c3'])):R.rot(f'finger{k}-{j}.{s}',axis(cx_,g+(k-3)*2.5))
             j3=C+gx_*sg*GRIP['tx']+gu*GRIP['tu']+gn*.020;tip=C+gx_*sg*(GRIP['tx']-.022)+gu*(GRIP['tu']+.020)+gn*.0125;R.ik(f'finger1-1.{s}',f'finger1-2.{s}',f'finger1-3.{s}',j3,C+gx_*sg*.14+gn*.05-gu*.03);R.rot(f'finger1-3.{s}',between(R.p(f'finger1-3.{s}',True)-R.p(f'finger1-3.{s}'),tip-R.p(f'finger1-3.{s}')))
         hands=()
-    for s,h in zip('LR',hands):
-        sg=-1 if s=='L' else 1;R.rot(f'clavicle.{s}',axis((0,0,1),-sg*7)@axis((0,1,0),sg*5));S=R.p(f'upperarm01.{s}');R.ik(f'upperarm01.{s}',f'lowerarm01.{s}',f'wrist.{s}',h,S+np.array([sg*.30,-.02,-.5]))
-        w=R.p(f'wrist.{s}');m=R.p(f'finger3-1.{s}');R.rot(f'wrist.{s}',between(m-w,np.array([-sg*.10,1,-.07])));a=R.p(f'finger2-1.{s}')-R.p(f'finger5-1.{s}');fw=R.p(f'finger3-1.{s}')-R.p(f'wrist.{s}');fw/=np.linalg.norm(fw);a=a-(a@fw)*fw;w2=np.array([-sg,0,.10]);w2=w2-(w2@fw)*fw;R.rot(f'wrist.{s}',between(a,w2))
-        rr=np.random.default_rng(3 if s=='L' else 9)
-        for k in(2,3,4,5):
-            for j,g in((1,-9),(2,-27),(3,-15)):R.rot(f'finger{k}-{j}.{s}',axis(X,g+rr.uniform(-6,6)+(9 if (k,s) in((2,'R'),(4,'L')) and j==1 else 0)))
-        R.rot(f'finger1-2.{s}',axis((0,0,1),sg*14))
+    M0={k:v.copy() for k,v in R.M.items()};hands=list(hands)
+    for it_ in range(4 if point else 1):
+        if it_:R.M={k:v.copy() for k,v in M0.items()}
+        for s,h in zip('LR',hands):
+            sg=-1 if s=='L' else 1;R.rot(f'clavicle.{s}',axis((0,0,1),-sg*7)@axis((0,1,0),sg*5));S=R.p(f'upperarm01.{s}');R.ik(f'upperarm01.{s}',f'lowerarm01.{s}',f'wrist.{s}',h,S+np.array([sg*.30,-.02,-.5]))
+            w=R.p(f'wrist.{s}');m=R.p(f'finger3-1.{s}');R.rot(f'wrist.{s}',between(m-w,np.array([-.20,1,-.30]) if point and s=='R' else np.array([-sg*.10,1,-.07])));a=R.p(f'finger2-1.{s}')-R.p(f'finger5-1.{s}');fw=R.p(f'finger3-1.{s}')-R.p(f'wrist.{s}');fw/=np.linalg.norm(fw);a=a-(a@fw)*fw;w2=np.array([-sg,0,.10]);w2=w2-(w2@fw)*fw;R.rot(f'wrist.{s}',between(a,w2))
+            rr=np.random.default_rng(3 if s=='L' else 9)
+            if point and s=='R':
+                for k,c in((2,(3,-9,-6)),(3,(-46,-58,-34)),(4,(-52,-62,-36)),(5,(-54,-60,-36))):
+                    for j in(1,2,3):R.rot(f'finger{k}-{j}.R',axis(X,c[j-1]))
+                for j,g,u_ in((1,-16,-8),(2,-24,0),(3,-22,0)):R.rot(f'finger1-{j}.R',axis((0,0,1),g)@axis((1,0,0),u_))
+                break
+            for k in(2,3,4,5):
+                for j,g in((1,-9),(2,-27),(3,-15)):R.rot(f'finger{k}-{j}.{s}',axis(X,g+rr.uniform(-6,6)+(9 if (k,s) in((2,'R'),(4,'L')) and j==1 else 0)))
+            R.rot(f'finger1-2.{s}',axis((0,0,1),sg*14))
+        if point:
+            tp_=R.p('finger2-3.R',True);hands[1]=np.array(hands[1])+np.array(point[0])-tp_
+    if point:
+        print('tip',tp_,'wrist',R.p('wrist.R'));w_=axis((1,0,0),point[1]*.75);R.rot('wrist.R',w_);R.rot('finger2-1.R',axis((1,0,0),point[1]*.5))
     P=R.skin();sk=skinmat(skin);bodyF=[f for f in F['body']];bix=np.array(sorted({i for f in F['body'] for i in f}));N=normals(P,bodyF);body,ix=mesh(P,bodyF,'body',sk,2);lips and liptint(body,ix,sk,lips,len(V))
     hd=R.M['head'];H=lambda q:(np.linalg.inv(hd)@np.c_[q,np.ones(len(q))].T).T[:,:3]    # back to the unposed head
     top=V[[i for f in F['body'] for i in f]][:,2].max();rest=V
@@ -192,7 +204,7 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
     def brow(h,r):
         # soft edges
         x=np.abs(h[:,0]);y=h[:,1]-ey_;z=h[:,2]-ez;c=.0195+(.0042 if updo else .006)*np.sin((x-.012)/.045*2.6);return (x>.012)&(x<.052)&(np.abs(z-c)<(.0030 if updo else .0042)*np.clip((.058-x)/.03,.3,1))&(y>-.03)
-    q,nn,h=scatter(240000,brow,6);fl=np.stack([np.sign(h[:,0]),0*z[:1].repeat(len(h)),.35+0*h[:,0]],1)@Hm.T;strands(q,nn,fl,np.full(len(q),.0060 if updo else .0075),4,.00007 if updo else .00009,mat('brow',(.030,.014,.008),.6) if updo else hm,'brow',jit=.35 if updo else .8)
+    q,nn,h=scatter(240000,brow,6);fl=np.stack([np.sign(h[:,0]),0*z[:1].repeat(len(h)),.35+0*h[:,0]],1)@Hm.T;strands(q,nn,fl,np.full(len(q),.0060 if updo else .0075),4,.00007 if updo else .00009,mat('brow',(.030,.014,.008) if max(hair)<.2 else tuple(c*.42 for c in hair),.6) if updo else hm,'brow',jit=.35 if updo else .8)
     if beard:
         def bd(h,r):
             x=np.abs(h[:,0]);y=h[:,1]-ey_;z=h[:,2]-ez;lip=(np.abs(z+.066)<.011)&(x<.026)&(y>-.01);jaw=(z<-.056+.35*np.clip(-.02-y,0,.09))&(z>-.128)&(y>-.095);mo=(z<-.046)&(z>-.058)&(x<.03);return (jaw|mo)&~lip&(r.random(len(h))<.85)

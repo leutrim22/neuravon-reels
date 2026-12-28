@@ -1,0 +1,11 @@
+She pressed one button. She clicked another. 🔘
+
+A short film about a mother, a free trip and an app hidden behind glass.
+
+It's called clickjacking: another site loads your app in an invisible frame and puts its own button on top. NEURAVON Scan checks if your app can be hidden like that and shows you the line that stops it.
+
+The film is fiction. The trick is real. Free check, link in bio.
+
+Would you have pressed it? 👇
+
+#clickjacking #vibecoding #websecurity #shortfilm #webdev

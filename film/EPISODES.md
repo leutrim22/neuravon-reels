@@ -39,7 +39,7 @@ Every film stands alone. Use them in order; tick the box with the date when sche
   Last line: "The best work is the problem they never see."
   New shots: small office at dusk, wall clock, orange street light through blinds.
 
-- [ ] **06 "The Button"** (clickjacking, missing header)
+- [x] 2026-12-28 **06 "The Button"** (filmed as: his mother taps "Win a trip", her photos in the app he built vanish; scan 92 to 100) (clickjacking, missing header)
   Open: a finger presses a big friendly button: "Win a trip". Hold. Something behind the glass moves.
   Problem: show the trick physically: the page is a sheet of glass, a second page slides behind it. "She pressed one button. She clicked another."
   Worse: the hidden page is our developer's app, "Delete account".

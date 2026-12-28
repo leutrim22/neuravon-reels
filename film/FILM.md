@@ -70,12 +70,20 @@ Read the script aloud in your head: would a friend keep listening? If not, rewri
 - Aim the camera so that a phone or clock sits in the top 65% of the picture; the plate leaves no room to move it later.
 - A plate without a saved depth file (`zz_*`) now loads as a flat picture (`load` in ep01.py): fine for `shot()` and zoom, no depth move.
 
+- Lessons from film 06 (28 Dec): a finger press needs no video: render the full plate with the finger down, then only the hand area at three lifts (`ep06_set.py m_tap2 tap calm 1152 2048 28 12 .40,.20,1,.76`, about 80 s each) and step through them in `lifts()`. `person(..., point=((x,y,z), lift))` puts the right index finger on that point.
+- If the hands move to a new place, delete the saved cloth and simulate again, or skin shows through the sleeve.
+- The mother: `female=True, updo=True`, grey hair colour, the old-face targets in `SHAPE` of ep06_set.py and glasses. The most natural woman so far. In bright rooms keep the S-curve weak (.05) and face colour at 84% (`soft`), or skin turns orange.
+- `studio()` in ep06.py draws two sheets of glass in a dark room with any page on them, live and in seconds: use it to explain anything that happens "behind" a page.
+- A single medium finding scores 92 and is green: "looks fine" is a good line for the turn.
+- The machine may replace x264 `-crf`/`-preset` with settings that give a 150 MB file. Export with `-b:v 9M -maxrate 13M -bufsize 18M` (about 44 MB); Buffer and GitHub stop at 100 MB.
+
 ## Plates in the library
 v_phone (night, phone on desk), v_phoned (same, dawn), v_face (three-quarter face, warm lamp behind), v_back (wide from behind, night), v_dawn (same, sunrise), v_side1 (over the shoulder, score 4, red), v_side2 (same, score 100, lime), v_hands (typing).
 Film 02, grey morning: w_phone (phone on a stand, clock 7:00), w_phonew (same, warm), w_bed1 / w_bed2 / w_bed3 (man in bed: eyes closed / open / smiling asleep, warm), w_side (hands on a laptop, kitchen), w_kface (face with glasses, kitchen). Built by `ep02_set.py`.
 Film 03, shoe shop at closing time, wet street outside: s_phone (phone on a brass stand, lamps on), s_phoned (same, lights off), s_wide (shopkeeper behind the counter, wall of shoes), s_face / s_cold (her face proud / worried, with ...b shut and ...h half-shut eyes), s_side (her hands on the laptop). Built by `ep03_set.py`. Chatbot scan screens: `ui/b_scan_*`, made with `ui/mock_bot.py` and `ui/shoot_bot.py`.
 Film 04, night bus in the rain: n_phone (phone in two hands, any screen), n_wide (student in a yellow hoodie and beanie, empty bus), n_cold / n_grin (his face worried / smiling, with ...b shut and ...h half-shut eyes), n_stop (over his shoulder, lit advert at a bus shelter; `lay` any 1200x1800 picture on it). Built by `ep04_set.py`. Exposed-file scan screens: `ui/e_scan_*`, made with `ui/mock_env.py` and `ui/shoot_env.py`.
 Film 05, small office at dusk: o_phone (phone flat on a desk, orange light), o_wide (freelancer in a cream sweater, wall clock, blinds), o_clock (wall clock without hands), o_side (his hands on the laptop), o_cold / o_smile (his face worried / smiling, with ...b shut and ...h half-shut eyes). Built by `ep05_set.py`. Hand-over scan screens (39 to 100): `ui/h_scan_*`, made with `ui/mock_six.py` and `ui/shoot_six.py`.
+Film 06, sunny kitchen: m_tap (hand on a tablet, any 1120x1602 page; m_tap1 to m_tap3 with the finger higher), m_tab (same tablet, no hand), m_wide (mother in a yellow sweater at the table), m_sad / m_smile (her face, with ...b shut and ...h half-shut eyes), ph_a to ph_c (photos on her wall). Built by `ep06_set.py`. Clickjacking scan screens (92 to 100): `ui/c_scan_*`, made with `ui/mock_frame.py` and `ui/shoot_frame.py`.
 `phone([(time, mine?, text)...], clock, t)` draws the live chat; `glass(plate, picture, brightness)` lays any 760x1644 picture onto the phone.
 Fresh product screens: build the neuravon-scan repo with NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:5999, run `ui/mock_supabase.py` beside it and `ui/shoot.py`.
 Long renders: start them with `setsid nohup ... &` and poll in calls under 10 minutes. Never run two renders at once.
