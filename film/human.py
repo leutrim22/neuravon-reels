@@ -111,10 +111,10 @@ def fabric(col,name='fab'):
     for x in(w,n):nt.links.new(co.outputs['Object'],x.inputs['Vector'])
     nt.links.new(n.outputs[0],mx.inputs[0]);nt.links.new(mx.outputs[0],p.inputs['Base Color']);nt.links.new(w.outputs[0],b.inputs['Height']);nt.links.new(b.outputs[0],p.inputs['Normal']);return m
 GRIP=dict(wx=.070,wu=-.134,wn=-.047,fu=.85,fx=.52,fn=-.02,roll=.12,c1=0,c2=5,c3=4,tx=.040,tu=-.050)
-def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.6,1.14),lean=6,hood=(.05,.056,.068),hair=(.022,.013,.008),skin=(.50,.262,.165),targets=(),beard=True,cloth=True,phones_=True,phm=None,led=None,cache=None,hooded=True,specs=None,female=False,updo=False,lips=None,gold=None,grip=None,beanie=None,point=None):
+def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.6,1.14),lean=6,hood=(.05,.056,.068),hair=(.022,.013,.008),skin=(.50,.262,.165),targets=(),beard=True,cloth=True,phones_=True,phm=None,led=None,cache=None,hooded=True,specs=None,female=False,updo=False,lips=None,gold=None,grip=None,beanie=None,point=None,stand=False):
     V,F=load(targets,female);R=Rig(V);hip=(R.p('upperleg01.L')+R.p('upperleg01.R'))/2;R.move(np.array(seat)+np.array([0,0,.085])-hip)
     X=(1,0,0)
-    for s in 'LR':R.rot(f'upperleg01.{s}',axis((0,0,1),(7 if s=='L' else -7))@axis(X,86));R.rot(f'lowerleg01.{s}',axis(X,-84))
+    for s in ('' if stand else 'LR'):R.rot(f'upperleg01.{s}',axis((0,0,1),(7 if s=='L' else -7))@axis(X,86));R.rot(f'lowerleg01.{s}',axis(X,-84))
     for b,d in(('spine05',-lean*.35),('spine04',-lean*.35),('spine03',-lean*.5),('spine02',-lean*.55),('spine01',-lean*.3)):R.rot(b,axis(X,d))
     R.rot('neck01',axis(X,-7));R.rot('neck02',axis(X,-3))
     e=R.p('head')+np.array([0,.09,.06]);d=np.array(look)-e;R.rot('head',axis((0,0,1),math.degrees(math.atan2(-d[0],d[1]))));f=math.degrees(math.atan2(d[2],math.hypot(d[0],d[1])));tilt=lean*2.05+10+f;R.rot('head',axis(X,tilt*.9))
@@ -265,7 +265,7 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
         for sx in(-1,1):
             q=Vector(ux*sx).to_track_quat('Z','Y').to_euler();lathe([(0,-.012),(.030,-.014),(.038,-.006),(.039,.008),(.034,.017),(.02,.0195),(0,.02)],tuple(c+ux*sx*(hw_+.002)),phm).rotation_euler=q;lathe([(.0225,.0190),(.0265,.0205),(.0265,.0185)],tuple(c+ux*sx*(hw_+.002)),led).rotation_euler=q
     # trousers and shoes
-    jm=fabric((.018,.022,.035),'jean');jf=[f for f in tg if all(rest[i][2]<hipz+.06 for i in f)];mesh(P+TN*.012,jf,'jeans',jm,1)
+    jm=fabric((.018,.022,.035),'jean');jf=[f for f in tg if all(rest[i][2]<hipz+(.022 if stand else .06) for i in f)];mesh(P+TN*(.007 if stand else .012),jf,'jeans',jm,1)
     return R,P
 if __name__=='__main__':
     import time;t=time.time();reset(560,560,48);blk=mat('blk',(.012,.012,.014),.38);led=mat('led',(0,0,0),1,emit=(.05,1,.45),es=6);person(phm=blk,led=led,cache='desk');print('built',time.time()-t)

@@ -48,7 +48,7 @@ Every film stands alone. Use them in order; tick the box with the date when sche
   Last line: "One line of code. Whole different ending."
   New shots: tablet in a sunny kitchen; two sheets of glass in a dark studio.
 
-- [ ] **07 "Friday, 5:59"** (scan after every deploy)
+- [x] 2026-12-29 **07 "Friday, 5:59"** (filmed as: his shadow leaves the office, the scan after the deploy drops from 100 to 47, he fixes it on his phone at a red light) (scan after every deploy)
   Open: jacket on, lights off, hand on the door. Behind him the screen flips to: Deployed.
   Problem: "Rule one: never ship on a Friday. Rule two: I always do."
   Worse: walking home, happy, while on the empty desk the automatic scan runs by itself: 100 drops to 61.
