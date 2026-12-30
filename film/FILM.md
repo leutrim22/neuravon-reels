@@ -85,6 +85,14 @@ Read the script aloud in your head: would a friend keep listening? If not, rewri
 - A brow can stick out past the far side of a turned face: paint it out on the open and shut plates alike.
 - Renders with a beanie, scarf-like hood and face light take 4 to 8 min each; 15 plates took about 65 min.
 
+- Lessons from film 08 (30 Dec): a full grey beard and round glasses make the most natural face of all: `person(..., beard=True, beardlen=.030, hair=(.27,.25,.235))` (brows get darker by themselves). Old-man shape in `SHAPE` of ep08_set.py.
+- `person(..., stand=2)` puts the feet under the hips and gives loose trousers. A far figure needs a real phone in the hands; a light there makes the fingers glow red.
+- To fix one part of a finished plate, render only that part (7th argument, x0,y0,x1,y1 from the bottom left) and blend it in: 1 minute instead of 5.
+- `mail8()` in ep08.py: white text on white that appears when a finger selects it. A hidden thing being uncovered is a strong first second. White screens need `ph8(..., paper=True)`: a soft fade to dark under the subtitles.
+- `snow()` lets snow fall behind any window (mask from depth), `leds()` draws lamps that change colour on a plate: movement for no render time.
+- Agent findings: `ui/finding_inn.mts` runs the scanner's own code and writes the exact titles, texts and score. Do it this way for every new screen (`npx tsx`), then `mock_inn.py` and `shoot_inn.py`.
+- When joining picture and sound leave out `-shortest`: it cuts the last frames. All 11 plates took about 50 minutes.
+
 ## Plates in the library
 v_phone (night, phone on desk), v_phoned (same, dawn), v_face (three-quarter face, warm lamp behind), v_back (wide from behind, night), v_dawn (same, sunrise), v_side1 (over the shoulder, score 4, red), v_side2 (same, score 100, lime), v_hands (typing).
 Film 02, grey morning: w_phone (phone on a stand, clock 7:00), w_phonew (same, warm), w_bed1 / w_bed2 / w_bed3 (man in bed: eyes closed / open / smiling asleep, warm), w_side (hands on a laptop, kitchen), w_kface (face with glasses, kitchen). Built by `ep02_set.py`.
@@ -93,6 +101,7 @@ Film 04, night bus in the rain: n_phone (phone in two hands, any screen), n_wide
 Film 05, small office at dusk: o_phone (phone flat on a desk, orange light), o_wide (freelancer in a cream sweater, wall clock, blinds), o_clock (wall clock without hands), o_side (his hands on the laptop), o_cold / o_smile (his face worried / smiling, with ...b shut and ...h half-shut eyes). Built by `ep05_set.py`. Hand-over scan screens (39 to 100): `ui/h_scan_*`, made with `ui/mock_six.py` and `ui/shoot_six.py`.
 Film 06, sunny kitchen: m_tap (hand on a tablet, any 1120x1602 page; m_tap1 to m_tap3 with the finger higher), m_tab (same tablet, no hand), m_wide (mother in a yellow sweater at the table), m_sad / m_smile (her face, with ...b shut and ...h half-shut eyes), ph_a to ph_c (photos on her wall). Built by `ep06_set.py`. Clickjacking scan screens (92 to 100): `ui/c_scan_*`, made with `ui/mock_frame.py` and `ui/shoot_frame.py`.
 Film 07: f_lit / f_dark / f_door (office desk with a monitor: lights on, off, corridor light; `f_off` is the live mix, any 1728x1080 page), shadow7_raw.npz (his moving shadow), f_red / f_grn (pedestrian signal close up), f_wide / f_stay / f_gone (bearded man in an olive hoodie and ochre beanie at a crossing: red light, green light, gone), f_cold / f_smile (his face, with ...b shut and ...h half-shut eyes), f_phone (phone in two hands on the street). Built by `ep07_set.py`. Scan-after-deploy screens (47 to 100): `ui/d_*`, made with `ui/mock_friday.py` and `ui/shoot_friday.py`.
+Film 08, guesthouse in the snow: g_phone (phone in two hands over a lamp-lit counter), g_wide / g_dawn (keeper in a red jumper at the reception: before sunrise, sunrise), g_cold / g_smile (his face, with ...b shut and ...h half-shut eyes), g_hall / g_man (corridor with four number locks: empty, him at the far end). Built by `ep08_set.py`. Hidden-instruction scan screens for phones (39 to 100): `ui/i_*_phone.png`.
 `phone([(time, mine?, text)...], clock, t)` draws the live chat; `glass(plate, picture, brightness)` lays any 760x1644 picture onto the phone.
 Fresh product screens: build the neuravon-scan repo with NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:5999, run `ui/mock_supabase.py` beside it and `ui/shoot.py`.
 Long renders: start them with `setsid nohup ... &` and poll in calls under 10 minutes. Never run two renders at once.

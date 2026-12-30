@@ -1,0 +1,32 @@
+# stand-in for Supabase, so the real dashboard renders with sample data
+import json,http.server,urllib.parse as U,sys
+UID='00000000-0000-4000-8000-000000000001';P='00000000-0000-4000-8000-00000000000a'
+proj=[dict(id=P,owner_id=UID,name='my-saas',url='https://my-saas.app',verified_at='2026-12-20T10:00:00Z',verify_token='x',chatbot=None,agent=None,hook_token='h',share_token=None,badge_enabled=False,watch=True,created_at='2026-12-01T10:00:00Z'),
+ dict(id=P[:-1]+'b',owner_id=UID,name='booking-app',url='https://booking-app.example',verified_at='2026-12-20T10:00:00Z',verify_token='x',chatbot=None,agent=None,hook_token='h',share_token=None,badge_enabled=False,watch=True,created_at='2026-12-02T10:00:00Z'),
+ dict(id=P[:-1]+'c',owner_id=UID,name='shop-bot',url='https://shop.example',verified_at='2026-12-20T10:00:00Z',verify_token='x',chatbot=None,agent=None,hook_token='h',share_token=None,badge_enabled=False,watch=True,created_at='2026-12-03T10:00:00Z')]
+def S(i,p,sc,res,st='done'):return dict(id=f'00000000-0000-4000-8000-0000000001{i:02d}',project_id=p,owner_id=UID,trigger='manual',kind='full',status=st,score=sc,plan_at_scan='pro',error=None,created_at='2026-12-30T%s:00Z'%('07:05' if i in(2,6) else '06:52'),summary=dict(results=res))
+# findings, notes and scores come from the scanner itself (finding_inn.mts runs neuravon-scan src/lib/scanner/agent-findings.ts)
+import os
+R=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'finding_inn.json')));app=[dict(id=k,status='pass') for k in('secrets','supabase','files','headers')]
+B=P[:-1]+'b'
+scans=[S(1,B,R['bad']['score'],app+R['bad']['results']),S(2,B,R['ok']['score'],app+R['ok']['results']),S(3,P,92,app),S(4,P[:-1]+'c',88,app),S(5,B,None,[],'running'),S(6,B,None,[],'running')]
+finds=[dict(id=f'f{i}',scan_id=scans[0]['id'],position=i,**{**dict(evidence=None,code=None),**f}) for i,f in enumerate(R['bad']['findings'])]
+T=dict(projects=proj,scans=scans,findings=finds,profiles=[dict(id=UID,plan=('pro'))])
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(s,*a):pass
+    def do_GET(s):
+        u=U.urlparse(s.path);q=dict(U.parse_qsl(u.query));one='pgrst.object' in s.headers.get('Accept','')
+        if '/auth/v1/user' in u.path:o=dict(id=UID,aud='authenticated',role='authenticated',email='hello@neuravon.dev',app_metadata={},user_metadata={},created_at='2026-12-01T00:00:00Z')
+        else:
+            t=u.path.split('/')[-1];r=[dict(x) for x in T.get(t,[])]
+            for k,v in q.items():
+                if v.startswith('eq.'):r=[x for x in r if str(x.get(k))==v[3:]]
+            if t=='scans' and 'projects(' in q.get('select',''):
+                for x in r:x['projects']=next(p for p in proj if p['id']==x['project_id'])
+            if t=='scans' and 'id' not in q:
+                import os;m=open('mode').read().strip() if os.path.exists('mode') else 'bad';r=sorted([x for x in r if x['id'][-2:] not in(('02','05','06') if m=='bad' else ('05','06'))],key=lambda x:x['created_at'],reverse=True)
+            o=(r[0] if r else None) if one else r
+        b=json.dumps(o).encode();s.send_response(200 if o is not None else 406);s.send_header('Content-Type','application/json');s.send_header('Content-Length',str(len(b)));s.end_headers();s.wfile.write(b)
+    do_POST=do_GET
+    do_HEAD=do_GET
+http.server.ThreadingHTTPServer(('127.0.0.1',5999),H).serve_forever()

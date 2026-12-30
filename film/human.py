@@ -111,10 +111,12 @@ def fabric(col,name='fab'):
     for x in(w,n):nt.links.new(co.outputs['Object'],x.inputs['Vector'])
     nt.links.new(n.outputs[0],mx.inputs[0]);nt.links.new(mx.outputs[0],p.inputs['Base Color']);nt.links.new(w.outputs[0],b.inputs['Height']);nt.links.new(b.outputs[0],p.inputs['Normal']);return m
 GRIP=dict(wx=.070,wu=-.134,wn=-.047,fu=.85,fx=.52,fn=-.02,roll=.12,c1=0,c2=5,c3=4,tx=.040,tu=-.050)
-def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.6,1.14),lean=6,hood=(.05,.056,.068),hair=(.022,.013,.008),skin=(.50,.262,.165),targets=(),beard=True,cloth=True,phones_=True,phm=None,led=None,cache=None,hooded=True,specs=None,female=False,updo=False,lips=None,gold=None,grip=None,beanie=None,point=None,stand=False):
+def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.6,1.14),lean=6,hood=(.05,.056,.068),hair=(.022,.013,.008),skin=(.50,.262,.165),targets=(),beard=True,cloth=True,phones_=True,phm=None,led=None,cache=None,hooded=True,specs=None,female=False,updo=False,lips=None,gold=None,grip=None,beanie=None,point=None,stand=False,beardlen=None):
     V,F=load(targets,female);R=Rig(V);hip=(R.p('upperleg01.L')+R.p('upperleg01.R'))/2;R.move(np.array(seat)+np.array([0,0,.085])-hip)
     X=(1,0,0)
     for s in ('' if stand else 'LR'):R.rot(f'upperleg01.{s}',axis((0,0,1),(7 if s=='L' else -7))@axis(X,86));R.rot(f'lowerleg01.{s}',axis(X,-84))
+    if stand==2:      # feet under the hips
+        for s_,q in(('L',-6.5),('R',6.5)):R.rot(f'upperleg01.{s_}',axis((0,1,0),q));R.rot(f'foot.{s_}',axis((0,1,0),-q))
     for b,d in(('spine05',-lean*.35),('spine04',-lean*.35),('spine03',-lean*.5),('spine02',-lean*.55),('spine01',-lean*.3)):R.rot(b,axis(X,d))
     R.rot('neck01',axis(X,-7));R.rot('neck02',axis(X,-3))
     e=R.p('head')+np.array([0,.09,.06]);d=np.array(look)-e;R.rot('head',axis((0,0,1),math.degrees(math.atan2(-d[0],d[1]))));f=math.degrees(math.atan2(d[2],math.hypot(d[0],d[1])));tilt=lean*2.05+10+f;R.rot('head',axis(X,tilt*.9))
@@ -204,11 +206,16 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
     def brow(h,r):
         # soft edges
         x=np.abs(h[:,0]);y=h[:,1]-ey_;z=h[:,2]-ez;c=.0195+(.0042 if updo else .006)*np.sin((x-.012)/.045*2.6);return (x>.012)&(x<.052)&(np.abs(z-c)<(.0030 if updo else .0042)*np.clip((.058-x)/.03,.3,1))&(y>-.03)
-    q,nn,h=scatter(240000,brow,6);fl=np.stack([np.sign(h[:,0]),0*z[:1].repeat(len(h)),.35+0*h[:,0]],1)@Hm.T;strands(q,nn,fl,np.full(len(q),.0060 if updo else .0075),4,.00007 if updo else .00009,mat('brow',(.030,.014,.008) if max(hair)<.2 else tuple(c*.42 for c in hair),.6) if updo else hm,'brow',jit=.35 if updo else .8)
+    q,nn,h=scatter(240000,brow,6);fl=np.stack([np.sign(h[:,0]),0*z[:1].repeat(len(h)),.35+0*h[:,0]],1)@Hm.T;strands(q,nn,fl,np.full(len(q),.0060 if updo else .0075),4,.00007 if updo else .00009,mat('brow',(.030,.014,.008) if max(hair)<.2 else tuple(c*.42 for c in hair),.6) if updo else hairmat(tuple(c*.45 for c in hair),'brow') if beardlen else hm,'brow',jit=.35 if updo else .8)
     if beard:
         def bd(h,r):
             x=np.abs(h[:,0]);y=h[:,1]-ey_;z=h[:,2]-ez;lip=(np.abs(z+.066)<.011)&(x<.026)&(y>-.01);jaw=(z<-.056+.35*np.clip(-.02-y,0,.09))&(z>-.128)&(y>-.095);mo=(z<-.046)&(z>-.058)&(x<.03);return (jaw|mo)&~lip&(r.random(len(h))<.85)
-        q,nn,h=scatter(120000,bd,7);strands(q,nn,np.array([[0,.1,-.8]]).repeat(len(q),0),np.full(len(q),.0036),3,.00005,hm,'beard',jit=1.4)
+        if beardlen:      # a full beard: longer towards the chin, combed down, a moustache over the lip
+            def bd(h,r):
+                x=np.abs(h[:,0]);y=h[:,1]-ey_;z=h[:,2]-ez;lip=(np.abs(z+.068)<.0085)&(x<.024)&(y>-.012);line=-.050+.62*np.clip(-.012-y,0,.09)+.010*np.clip((x-.03)/.03,0,1);jaw=(z<line+r.normal(size=len(h))*.0025)&(z>-.135)&(y>-.090);mo=(z<-.0435)&(z>-.060)&(x<.034);return (jaw|mo)&~lip&(r.random(len(h))<.97)
+            q,nn,h=scatter(300000,bd,7);z=h[:,2]-ez;r_=np.random.default_rng(4);mo=(z>-.060)&(np.abs(h[:,0])<.034);ch=np.clip((-.058-z)/.05,0,1)*np.clip(1-np.abs(h[:,0])/.075,.25,1);L_=np.where(mo,.0095,.007+beardlen*ch)*(.7+.5*r_.random(len(h)));fl=np.stack([np.where(mo,np.sign(h[:,0])*.95,-h[:,0]*5.),.12+0*z,np.where(mo,-.55,-.95)],1)@Hm.T;strands(q,nn,fl,L_,8,.000075,hm,'beard',jit=1.1,curl=.22)
+        else:
+         q,nn,h=scatter(120000,bd,7);strands(q,nn,np.array([[0,.1,-.8]]).repeat(len(q),0),np.full(len(q),.0036),3,.00005,hm,'beard',jit=1.4)
     fb=fabric(hood);dk=fabric([c*.6 for c in hood],'rib')
     # hoodie: the body-suit helper, blown out a little, then dropped as real cloth
     nk=R.p('neck01');tg=F['helper-tights'];TN=normals(P,tg);wr={s:(R.p(f'lowerarm02.{s}',True),R.p(f'lowerarm01.{s}')) for s in 'LR'};rh=R.h;hipz=rh['upperleg01.L'][2]
@@ -265,7 +272,7 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
         for sx in(-1,1):
             q=Vector(ux*sx).to_track_quat('Z','Y').to_euler();lathe([(0,-.012),(.030,-.014),(.038,-.006),(.039,.008),(.034,.017),(.02,.0195),(0,.02)],tuple(c+ux*sx*(hw_+.002)),phm).rotation_euler=q;lathe([(.0225,.0190),(.0265,.0205),(.0265,.0185)],tuple(c+ux*sx*(hw_+.002)),led).rotation_euler=q
     # trousers and shoes
-    jm=fabric((.018,.022,.035),'jean');jf=[f for f in tg if all(rest[i][2]<hipz+(.022 if stand else .06) for i in f)];mesh(P+TN*(.007 if stand else .012),jf,'jeans',jm,1)
+    jm=fabric((.018,.022,.035),'jean');jf=[f for f in tg if all(rest[i][2]<hipz+(.022 if stand else .06) for i in f)];mesh(P+TN*(.022 if stand==2 else .007 if stand else .012),jf,'jeans',jm,1)
     return R,P
 if __name__=='__main__':
     import time;t=time.time();reset(560,560,48);blk=mat('blk',(.012,.012,.014),.38);led=mat('led',(0,0,0),1,emit=(.05,1,.45),es=6);person(phm=blk,led=led,cache='desk');print('built',time.time()-t)
