@@ -1,0 +1,6 @@
+{"template":"calendar","palette":"midnight","hook":["NATA E FUNDIT E VITIT","Çfarë ndryshon në biznesin tënd?"],
+ "body":{"title":"2026|2027|3 VENDIME PËR JANARIN","footer":"Viti i ri, biznes më i zgjuar.|Fillo me një nga të treja.","items":[
+  {"t":"Asnjë mesazh pa përgjigje","d":"AI agjenti përgjigjet në DM, ditë e natë.","tags":["VENDIMI"]},
+  {"t":"Rezervime pa telefonata","d":"Klienti zgjedh orën, sistemi e konfirmon.","tags":["VENDIMI"]},
+  {"t":"Punët e përsëritura, automatike","d":"Faturat, kujtesat dhe raportet bëhen vetë.","tags":["VENDIMI"]}]},
+ "cta":"Shkruaj “2027” në DM"}
