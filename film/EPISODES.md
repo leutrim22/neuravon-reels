@@ -68,7 +68,7 @@ Every film stands alone. Use them in order; tick the box with the date when sche
   Last line: "Your AI reads what you can't see."
   New shots: guesthouse reception, corridor with number locks, the keeper (grey beard, red jumper).
 
-- [ ] **09 "Photo 0412"** (open storage bucket: "Anyone can list the files in 1 storage bucket")
+- [x] 2026-12-31 **09 "Photo 0412"** (filmed as: photo 0412 comes up in the developer tray as a stranger's passport, then a contract and an ultrasound; she turns on the white light and scans; scan 82 to 100; the same tray then shows the bride) (open storage bucket: "Anyone can list the files in 1 storage bucket")
   Open: a wedding photo on a tablet. A finger swipes to the next one: a stranger's passport. Hold. "That is not my wedding."
   Problem: a wedding photographer in her red-lit darkroom, prints on a line, built an app where couples pick their pictures. "I made one folder for everyone. It was faster."
   Worse: she swipes on: a contract, a baby, somebody's front door. Every swipe lands like a shutter. "Every couple can see every couple. So can everyone else."
