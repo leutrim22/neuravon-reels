@@ -77,7 +77,7 @@ Every film stands alone. Use them in order; tick the box with the date when sche
   Last line: "Some pictures are only for two people."
   New shots: darkroom in red light with prints on a line, woman with short curly hair and an apron, tablet in a tray of paper.
 
-- [ ] **10 "Nine Hundred Goodnights"** (bill abuse: "No rate limit on the chatbot", "Very long messages are accepted"; no money amounts)
+- [x] 2027-01-01 **10 "Nine Hundred Goodnights"** (filmed as "Nine Hundred Good Evenings": the guide greets an empty hall, seven guides wake one by one, one visitor sends "hi" nine hundred times and the guard pays for every answer; scan 84 to 100; they say good night and go dark; in the morning a child asks if the T. rex had friends: "That one's on me.") (bill abuse: "No rate limit on the chatbot", "Very long messages are accepted"; no money amounts)
   Open: a museum at night. The talking guide on the wall lights up by itself: "Good evening! How can I help?" Nobody is there. It lights up again.
   Problem: the night guard built the guide for school classes. "It answers every question. I never asked how many."
   Worse: he walks the halls as the screens wake one after another, the counter by his desk runs. "One visitor. Nine hundred questions. He isn't even in the building."

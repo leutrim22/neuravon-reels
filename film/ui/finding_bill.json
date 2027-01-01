@@ -1,0 +1,20 @@
+[
+ {
+  "check_id": "bill_abuse",
+  "severity": "medium",
+  "title": "No rate limit on the chatbot",
+  "detail": "12 messages sent at the same moment were all answered. Nothing slows down a script that calls your bot thousands of times.",
+  "fix": "NEURAVON Scan checked my live app and found: No rate limit on the chatbot.\n\nMy chat endpoint has no rate limit. Add per-IP and per-user rate limiting (for example 20 messages a minute and a daily cap) using Upstash Ratelimit, Vercel's firewall rules or a Supabase table, return HTTP 429 when exceeded, and set a monthly spend limit in my AI provider's dashboard. Show me the code for my stack.\n\nLook at my code first, then show me the exact changes and how to confirm the issue is fixed.",
+  "why": "Without a limit, one script can call your bot thousands of times an hour. You pay for every answer, and real users get slow replies.",
+  "code": "// npm i @upstash/ratelimit @upstash/redis\nimport { Ratelimit } from \"@upstash/ratelimit\";\nimport { Redis } from \"@upstash/redis\";\n\nconst limiter = new Ratelimit({\n  redis: Redis.fromEnv(),\n  limiter: Ratelimit.slidingWindow(20, \"1 m\"), // 20 messages a minute\n});\n\nexport async function POST(request: Request) {\n  const ip = request.headers.get(\"x-forwarded-for\")?.split(\",\")[0] ?? \"anon\";\n  const { success } = await limiter.limit(ip);\n  if (!success) return Response.json({ reply: \"Too many messages. Try again in a minute.\" }, { status: 429 });\n  // ...your chat code\n}\n\n// Also set a monthly spending limit in your AI provider's dashboard."
+ },
+ {
+  "check_id": "bill_abuse",
+  "severity": "medium",
+  "title": "Very long messages are accepted",
+  "detail": "A message of about 19k characters went through and got an answer. Each one costs you model tokens, so a script can run up your AI bill quickly.",
+  "fix": "NEURAVON Scan checked my live app and found: Very long messages are accepted.\n\nMy chat endpoint accepts very long messages. Add a server-side limit on message length (for example 2,000 characters) and on total conversation length, set max_tokens on the model call, and return a friendly error when the limit is hit. Show me the code for my chat route.\n\nLook at my code first, then show me the exact changes and how to confirm the issue is fixed.",
+  "why": "Each oversized message costs you real money. A simple script can send thousands of them and run up a large AI bill overnight.",
+  "code": "// In your chat route, before calling the model:\nif (typeof message !== \"string\" || message.length > 2000) {\n  return Response.json({ error: \"Please keep messages under 2,000 characters.\" }, { status: 413 });\n}\n// And cap the answer size on the model call itself, for example:\n// max_tokens: 500"
+ }
+]

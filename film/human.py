@@ -123,7 +123,7 @@ def fabric(col,name='fab'):
     for x in(w,n):nt.links.new(co.outputs['Object'],x.inputs['Vector'])
     nt.links.new(n.outputs[0],mx.inputs[0]);nt.links.new(mx.outputs[0],p.inputs['Base Color']);nt.links.new(w.outputs[0],b.inputs['Height']);nt.links.new(b.outputs[0],p.inputs['Normal']);return m
 GRIP=dict(wx=.070,wu=-.134,wn=-.047,fu=.85,fx=.52,fn=-.02,roll=.12,c1=0,c2=5,c3=4,tx=.040,tu=-.050)
-def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.6,1.14),lean=6,hood=(.05,.056,.068),hair=(.022,.013,.008),skin=(.50,.262,.165),targets=(),beard=True,cloth=True,phones_=True,phm=None,led=None,cache=None,hooded=True,specs=None,female=False,updo=False,lips=None,gold=None,grip=None,beanie=None,point=None,stand=False,beardlen=None,curly=None):
+def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.6,1.14),lean=6,hood=(.05,.056,.068),hair=(.022,.013,.008),skin=(.50,.262,.165),targets=(),beard=True,cloth=True,phones_=True,phm=None,led=None,cache=None,hooded=True,specs=None,female=False,updo=False,lips=None,gold=None,grip=None,beanie=None,point=None,stand=False,beardlen=None,curly=None,hairlen=1.):
     V,F=load(targets,female);R=Rig(V);hip=(R.p('upperleg01.L')+R.p('upperleg01.R'))/2;R.move(np.array(seat)+np.array([0,0,.085])-hip)
     X=(1,0,0)
     for s in ('' if stand else 'LR'):R.rot(f'upperleg01.{s}',axis((0,0,1),(7 if s=='L' else -7))@axis(X,86));R.rot(f'lowerleg01.{s}',axis(X,-84))
@@ -190,10 +190,10 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
         y=h[:,1]-ey_;z=h[:,2]-ez;x=np.abs(h[:,0])
         if updo or curly:
             line=np.interp(-y,[-.05,.010,.030,.050,.064,.078,.110,.120,.150],[.064,.062,.050,.028,.006,.022,.020,-.030,-.066])+.004*np.cos(x*70)-.004+.0015*np.sin(x*400);ear=(np.abs(y+.092)<.024)&(z<.020)&(z>-.06)&(x>.066);return (z>line-np.abs(r.normal(size=len(h)))*.0035*(r.random(len(h))<.5))&~ear
-        line=np.where(y>-.03,.066-.35*x+.012*np.cos(h[:,0]*60),np.where(y>-.075,.066-(-.03-y)*1.05,.018-(-.075-y)*1.5));ear=(np.abs(y+.092)<.026)&(z<.022)&(z>-.06)&(x>.066);return (z>np.maximum(line,-.075)+r.normal(size=len(h))*.0035)&~ear
+        line=np.where(y>-.03,.066-.35*x+.012*np.cos(h[:,0]*60),np.where(y>-.075,.066-(-.03-y)*1.05,.018-(-.075-y)*1.5));ear=(np.abs(y+.092)<.026)&(z<.022)&(z>-.06)&(x>.066);return (z>np.maximum(line,-.075)+r.normal(size=len(h))*(.0035 if hairlen==1 else .0085))&~ear
     q,nn,h=scatter(420000,scalp,5);z=h[:,2]-ez;y=h[:,1]-ey_;up=np.clip((z-.045)/.06,0,1);L=.012+.027*up**1.2+.007*np.random.default_rng(2).random(len(q));Hm=hd[:3,:3]
     fl=np.stack([np.sign(h[:,0])*.25*(1-up)+.35*up,.55*up-.25*(1-up)-.2,-.9*(1-up)+.15*up],1);cl=np.sin(h[:,0]*95+3*np.sin(h[:,1]*70))*.35;fl[:,0]+=cl*up;fl[:,1]+=np.cos(h[:,1]*88+h[:,0]*50)*.3*up;fl=fl@Hm.T
-    hm=hairmat(hair)
+    hm=hairmat(hair);L=L*hairlen
     if beanie:
         bl=lambda y_:.050+y_*.30      # brim height over the eyes, falling to the back of the head
         kp=z<bl(y)+.004;q,nn,fl,L=q[kp],nn[kp],fl[kp],L[kp]*.55
@@ -218,7 +218,7 @@ def person(seat=(0,-.40,.475),hands=((-.10,.045,.822),(.10,.045,.822)),look=(0,.
             e=rest[bix];k=e[np.argmin(np.linalg.norm(e-np.array([sx*.075,ey_-.080,ez-.040]),axis=1))];a=(hd@np.append(k,1))[:3];tube([tuple(a+np.array([sx*.0018,.0072*math.sin(t),-.0062-.0072*math.cos(t+math.pi)])) for t in np.linspace(0,2*math.pi,33)],.00085,gold)
     def brow(h,r):
         # soft edges
-        x=np.abs(h[:,0]);y=h[:,1]-ey_;z=h[:,2]-ez;c=.0195+(.0042 if updo or curly else .006)*np.sin((x-.012)/.045*2.6);return (x>.012)&(x<.052)&(np.abs(z-c)<(.0030 if updo or curly else .0042)*np.clip((.058-x)/.03,.3,1))&(y>-.03)
+        x=np.abs(h[:,0]);y=h[:,1]-ey_;z=h[:,2]-ez;c=.0195+(.0042 if updo or curly else .006)*np.sin((x-.012)/.045*2.6);return (x>.012)&(x<(.052 if hairlen==1 else .043))&(np.abs(z-c)<(.0030 if updo or curly else .0042)*np.clip((.058-x)/.03,.3,1))&(y>-.03)
     q,nn,h=scatter(240000,brow,6);fl=np.stack([np.sign(h[:,0]),0*z[:1].repeat(len(h)),.35+0*h[:,0]],1)@Hm.T;strands(q,nn,fl,np.full(len(q),.0060 if updo or curly else .0075),4,.00007 if updo or curly else .00009,mat('brow',(.030,.014,.008) if max(hair)<.2 else tuple(c*.42 for c in hair),.6) if updo or curly else hairmat(tuple(c*.45 for c in hair),'brow') if beardlen else hm,'brow',jit=.35 if updo or curly else .8)
     if beard:
         def bd(h,r):
