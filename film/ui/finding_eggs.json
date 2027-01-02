@@ -1,0 +1,116 @@
+{
+ "bad": {
+  "findings": [
+   {
+    "check_id": "agent_approval",
+    "severity": "critical",
+    "title": "High-impact actions run without a person approving them",
+    "detail": "Your code sends email (line 14), and we found no approval or confirmation step anywhere in it. The AI can do these things the moment it decides to.",
+    "why": "Even if an injection succeeds, a person confirming the action stops the real damage. Without that step, one poisoned message can send email in your name, delete data or move money.",
+    "evidence": "High-impact actions: sends email (line 14). No approval step found.",
+    "source": "code",
+    "fix": "NEURAVON Scan reviewed my code and found: My code sends email (line 14), and we found no approval or confirmation step anywhere in it. The AI can do these things the moment it decides to. My app uses the Vercel AI SDK.\n\nAdd a mandatory human approval step before any high-impact or irreversible action (sending emails, database writes or deletes, payments, publishing content, etc.). The agent must propose the action and wait for explicit user confirmation before executing it. Enforce this in application code, not in the prompt.\n\nLook at my code first, then show me the exact changes.",
+    "code": "// High-impact tools don't act. They create a pending action the user must approve.\nconst sendEmail = tool({\n  description: \"Draft an email for the user to approve\",\n  inputSchema: z.object({ to: z.string().email(), subject: z.string().max(150), body: z.string().max(5000) }),\n  execute: async (args, { userId }) => {\n    const { data } = await db.from(\"pending_actions\")\n      .insert({ user_id: userId, kind: \"send_email\", args, status: \"awaiting_approval\" })\n      .select(\"id\").single();\n    return { status: \"awaiting_approval\", id: data.id }; // nothing is sent yet\n  },\n});\n\n// Separate route, called only by the user's own click in your UI:\nexport async function POST(req: Request) {\n  const { id } = await req.json();\n  const action = await loadPendingActionForCurrentUser(id); // checks ownership\n  if (action.status !== \"awaiting_approval\") return new Response(\"Gone\", { status: 410 });\n  await reallySendEmail(action.args);\n  await markDone(id);\n  return Response.json({ ok: true });\n}"
+   }
+  ],
+  "results": [
+   {
+    "id": "agent_privilege",
+    "status": "skipped",
+    "note": "Doesn't apply: you said your AI doesn't read text other people wrote."
+   },
+   {
+    "id": "agent_tools",
+    "status": "pass",
+    "note": "You said each feature gets only the tools it needs."
+   },
+   {
+    "id": "agent_approval",
+    "status": "fail",
+    "note": "Found in your code."
+   },
+   {
+    "id": "agent_schema",
+    "status": "pass",
+    "note": "You said tool arguments are checked against a schema."
+   },
+   {
+    "id": "agent_trifecta",
+    "status": "pass",
+    "note": "Not all three parts are present (no untrusted content)."
+   },
+   {
+    "id": "agent_plan",
+    "status": "skipped",
+    "note": "Doesn't apply: you said your AI doesn't read text other people wrote."
+   },
+   {
+    "id": "agent_delimiters",
+    "status": "skipped",
+    "note": "Doesn't apply: you said your AI doesn't read text other people wrote."
+   },
+   {
+    "id": "agent_context",
+    "status": "skipped",
+    "note": "Doesn't apply: you said your AI doesn't read text other people wrote."
+   },
+   {
+    "id": "agent_logging",
+    "status": "pass",
+    "note": "You said every tool call is logged."
+   }
+  ],
+  "score": 65
+ },
+ "ok": {
+  "findings": [],
+  "results": [
+   {
+    "id": "agent_privilege",
+    "status": "skipped",
+    "note": "Doesn't apply: you said your AI doesn't read text other people wrote."
+   },
+   {
+    "id": "agent_tools",
+    "status": "pass",
+    "note": "You said each feature gets only the tools it needs."
+   },
+   {
+    "id": "agent_approval",
+    "status": "pass",
+    "note": "High-impact actions found with an approval step (lines 8, 14)."
+   },
+   {
+    "id": "agent_schema",
+    "status": "pass",
+    "note": "You said tool arguments are checked against a schema."
+   },
+   {
+    "id": "agent_trifecta",
+    "status": "pass",
+    "note": "Not all three parts are present (no untrusted content)."
+   },
+   {
+    "id": "agent_plan",
+    "status": "skipped",
+    "note": "Doesn't apply: you said your AI doesn't read text other people wrote."
+   },
+   {
+    "id": "agent_delimiters",
+    "status": "skipped",
+    "note": "Doesn't apply: you said your AI doesn't read text other people wrote."
+   },
+   {
+    "id": "agent_context",
+    "status": "skipped",
+    "note": "Doesn't apply: you said your AI doesn't read text other people wrote."
+   },
+   {
+    "id": "agent_logging",
+    "status": "pass",
+    "note": "You said every tool call is logged."
+   }
+  ],
+  "score": 100
+ }
+}

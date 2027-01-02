@@ -109,6 +109,17 @@ Read the script aloud in your head: would a friend keep listening? If not, rewri
 - `person(..., hairlen=.17)` gives cropped hair, with a beard of .008 and dark skin the most believable face so far. Keep the mouth target at .03.
 - All 14 plates and 7 small ones took about 65 minutes; the film itself renders in under 10.
 
+- Lessons from film 11 (2 Jan): a thing that really moves beats any camera move. `ep11_seq.py` writes one position per film frame, `ep11_set.py ... seq=roll.json` renders only the small piece round the egg (about 10 s each, with motion blur) and `egg11()` lays it on the still plate. 84 frames took 16 minutes. Start the sequence so that the thing is in the picture in the first tenth of a second.
+- The same camera twice, once with nobody there and once with a hand, tells the whole idea without a word.
+- Many copies of one thing (`stack()`, trays share one mesh) cost almost no render time and make a picture people stop at.
+- Numbers must explain themselves: "40 eggs" typed, "40 boxes" ordered. Say the mistake in the words on the screen.
+- Oven or fire windows burn out to white in the render: `fire()` in ep11_fix.py gives them their orange back on the plate. In the same file: calm the folds of an apron.
+- Saved cloth fits only the body it was made with (all `macrodetails` and `lean` the same), or skin shows through. A new body needs a new `cache` name (2.5 min).
+- Grade: these plates need `lift()` near 1.0; 1.2 makes skin and wool look burnt.
+- Findings from code: `ui/finding_eggs.mts` runs the scanner's own code review on a small sample agent, before and after the fix.
+- A phone shot longer than about 4 seconds needs a cut to the face.
+- All 16 plates and 84 egg pieces took about 70 minutes, the film itself renders in 2.
+
 ## Plates in the library
 v_phone (night, phone on desk), v_phoned (same, dawn), v_face (three-quarter face, warm lamp behind), v_back (wide from behind, night), v_dawn (same, sunrise), v_side1 (over the shoulder, score 4, red), v_side2 (same, score 100, lime), v_hands (typing).
 Film 02, grey morning: w_phone (phone on a stand, clock 7:00), w_phonew (same, warm), w_bed1 / w_bed2 / w_bed3 (man in bed: eyes closed / open / smiling asleep, warm), w_side (hands on a laptop, kitchen), w_kface (face with glasses, kitchen). Built by `ep02_set.py`.
@@ -120,6 +131,7 @@ Film 07: f_lit / f_dark / f_door (office desk with a monitor: lights on, off, co
 Film 08, guesthouse in the snow: g_phone (phone in two hands over a lamp-lit counter), g_wide / g_dawn (keeper in a red jumper at the reception: before sunrise, sunrise), g_cold / g_smile (his face, with ...b shut and ...h half-shut eyes), g_hall / g_man (corridor with four number locks: empty, him at the far end). Built by `ep08_set.py`. Hidden-instruction scan screens for phones (39 to 100): `ui/i_*_phone.png`.
 Film 09, darkroom: r_tray (developer tray from above, two hands, blank paper), r_line (three sheets on a line), r_wide / r_widew (photographer with curls and apron, sheets behind her: red light, white light), r_cold / r_smile (her face in red light, with ...b shut and ...h half-shut eyes), r_phone (phone lying on four sheets of paper), r_couple (bride and groom, for prints). Built by `ep09_set.py`. Open-bucket scan screens for phones (82 to 100): `ui/p_*_phone.png`, made with `ui/mock_photo.py` and `ui/shoot_photo.py`.
 Film 10, museum with a T. rex: a_k0 / a_k1 / a_kd (talking guide on a stand with the skull above it: dark, lit, morning; any 1160x1360 page), a_h0 / a_h1 and a_only0 to a_only6 (hall from behind the guard, seven guides), a_t0 / a_t1 (skeleton from the side: moon, torch), a_cold / a_smile (the guard's face, with ...b shut and ...h half-shut eyes), a_phone (phone in two hands). `*.scr.json` holds the corners of every guide. Built by `ep10_set.py`. Bill-abuse scan screens for phones (84 to 100): `ui/q_*_phone.png`, made with `ui/mock_museum.py` and `ui/shoot_museum.py`.
+Film 11, bakery at four in the morning: y_roll / y_hand (empty counter with egg trays, the same with her hand; ye_r, ye_s: the rolling egg, frame by frame), y_floor (broken egg on tiles), y_wide (baker between towers of eggs), y_cold / y_smile (her face, with ...b shut and ...h half-shut eyes), y_phone / y_phoned (phone leaning on egg trays: night, morning), y_man / y_gone (bread table and glass door: a customer outside, nobody). Built by `ep11_set.py`. Missing-approval scan screens for phones (65 to 100): `ui/j_*_phone.png`, made with `ui/mock_eggs.py` and `ui/shoot_eggs.py`.
 `phone([(time, mine?, text)...], clock, t)` draws the live chat; `glass(plate, picture, brightness)` lays any 760x1644 picture onto the phone.
 Fresh product screens: build the neuravon-scan repo with NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:5999, run `ui/mock_supabase.py` beside it and `ui/shoot.py`.
 Long renders: start them with `setsid nohup ... &` and poll in calls under 10 minutes. Never run two renders at once.
