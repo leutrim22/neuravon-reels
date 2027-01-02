@@ -63,7 +63,7 @@ Templates (animation types) – never the same as either of the previous 2 reels
 - `sort` – inbox triage: messages drop in, a scan line reads each, then the card flies into one of two lanes (AI / owner) and stacks with a result tag (items t = message, b = "ai"|"me", d = tag; title = "header|left lane|right lane"; footer = "takeaway|small line")
 - `calendar` – new-year odometer + tear-off wall calendar: hook[0] small label, the year digits roll old→new with a spark burst, hook[1] headline; one calendar page per item tears off and falls (items t/d, tags[0] = page label, 3–4; title = "oldYear|newYear|header"; footer = "takeaway|small line")
 New templates are welcome (add to src/templates and the map in Reel.tsx) – e.g. stats bars, quiz/poll, timeline, map pins.
-Palettes (in src/brand.tsx): emerald, arctic, ember, violet, crimson, gold, lime, rose, cobalt (royal blue), midnight (navy + bright gold), ivory (light). Never the same palette as either
+Palettes (in src/brand.tsx): emerald, arctic, ember, violet, crimson, gold, lime, rose, cobalt (royal blue), midnight (navy + bright gold), frost (light blue-white + royal blue), ivory (light). Never the same palette as either
 of the previous 2 reels. Add new palettes freely; keep the logo/end card untouched.
 Workflow: write `remotion/reels/<date>_<HHMM>.json` (template, palette, hook[2], body{title,items,footer}, cta), then
 `cd remotion && npm ci` (first time) and `python3 render.py reels/<file>.json --still 1.5,5,8,10.5` → look at out/*.png,

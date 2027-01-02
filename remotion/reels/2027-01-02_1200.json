@@ -1,0 +1,7 @@
+{"template":"flow","palette":"frost","hook":["“Sa kushton?” Përsëri.","E njëjta pyetje. Çdo ditë."],
+ "body":{"title":"> këshillë AI për pronarët","footer":"Shkruaje një herë.|AI-ja e përsërit për ty.","items":[
+  {"t":"Listo pyetjet e shpeshta","d":"çmimi, orari, adresa, rezervimi"},
+  {"t":"Shkruaj përgjigjet e tua","d":"me fjalët e tua, një herë"},
+  {"t":"AI agjenti i mëson","d":"përgjigjet në DM dhe WhatsApp"},
+  {"t":"Rastet e veçanta te ti","d":"me një përmbledhje të shkurtër"}]},
+ "cta":"Shkruaj “AI” në DM"}
